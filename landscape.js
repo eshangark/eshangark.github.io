@@ -34,7 +34,6 @@
       reflection: sprite('scene-reflection'), roams: index >= 7, phase: index * 1.91, offsetX: 0, offsetY: 0 };
   });
   let width = 1;
-  let height = 180;
   let mountainTop = 0;
   let mountainHeight = 180;
   let skyRegion = null;
@@ -44,6 +43,7 @@
   let lastFrame = 0;
   let visible = true;
   let pointer = null;
+  let forestOffset = 0;
   let colors;
   let isDay = false;
   const startedAt = performance.now();
@@ -52,8 +52,7 @@
     isDay = root.dataset.theme === 'light';
     const style = getComputedStyle(root);
     const token = name => style.getPropertyValue(name).trim();
-    colors = { paper: token('--paper'),
-      tree: token('--scene-tree'), river: token('--scene-river'), window: token('--scene-window') };
+    colors = { tree: token('--scene-tree'), river: token('--scene-river') };
   }
 
   function place(element, x, y, extraTransform = '') {
@@ -147,20 +146,21 @@
     context.clearRect(0, mountainTop, width, mountainHeight);
     drawRiver();
     drawTree();
+  }
 
-    // Blend over the lower half of the scene, reaching the page color before its edge.
-    const fadeTop = mountainTop + mountainHeight * .55;
-    const fade = context.createLinearGradient(0, fadeTop, 0, height);
-    fade.addColorStop(0, `${colors.paper}00`);
-    fade.addColorStop(.35, `${colors.paper}38`);
-    fade.addColorStop(.75, `${colors.paper}bf`);
-    fade.addColorStop(.96, colors.paper);
-    fade.addColorStop(1, colors.paper);
-    context.fillStyle = fade;
-    context.fillRect(0, fadeTop, width, height - fadeTop);
+  function moveRidges(ease) {
+    const target = pointer && !reducedMotion.matches
+      ? Math.max(-1, Math.min(1, 2 * pointer.x / width - 1)) * Math.min(16, width * .02)
+      : 0;
+    const offset = reducedMotion.matches || Math.abs(target - forestOffset) < .05
+      ? target : forestOffset + (target - forestOffset) * ease;
+    if (offset === forestOffset) return;
+    forestOffset = offset;
+    scene.style.setProperty('--forest-offset', `${forestOffset}px`);
   }
 
   function moveSprites(now, pointerEase = .06) {
+    moveRidges(pointerEase);
     moveSky(now);
     const time = reducedMotion.matches ? 0 : now / 1000;
     for (const fly of flies) {
@@ -210,7 +210,7 @@
       const glow = (reducedMotion.matches ? .82 : .62 + .36 * ((1 + Math.sin(time * 1.7 + p)) / 2) ** 2) * (1 - altitude * .3);
       element.style.opacity = glow;
       const waterT = (y - mountainTop - mountainHeight * .55) / (mountainHeight * .45);
-      const reflectedX = riverX(waterT);
+      const reflectedX = riverX(waterT) + forestOffset;
       reflection.hidden = waterT <= 0 || waterT >= .85 || Math.abs(x - reflectedX) >= 70;
       if (!reflection.hidden) {
         place(reflection, reflectedX - 2, y + 2);
@@ -239,7 +239,6 @@
   function resize() {
     const bounds = scene.getBoundingClientRect();
     width = Math.max(1, root.clientWidth);
-    height = Math.max(1, bounds.height);
     root.style.setProperty('--scene-width', `${width}px`);
     const origin = (bounds.left + bounds.right - width) / 2;
     const land = landscape.getBoundingClientRect();
@@ -266,7 +265,6 @@
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(mountainHeight * ratio);
-    canvas.style.setProperty('--landscape-height', `${mountainHeight}px`);
     context.setTransform(ratio, 0, 0, ratio, 0, -mountainTop * ratio);
     positionClouds(area, y, copy, portrait);
     paintScenery();
