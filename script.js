@@ -1,41 +1,37 @@
 (() => {
-  const links = [...document.querySelectorAll('.navigation a')];
+  const navigation = document.querySelector('.navigation');
+  const links = [...navigation.querySelectorAll('a')];
+  const mark = navigation.querySelector('.navigation-mark');
+  const sectionLayout = document.querySelector('.section-layout');
   const panels = [...document.querySelectorAll('.panel')];
   const allowed = new Set(panels.map(panel => panel.id));
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let activeSection;
-  let sectionAnimations = [];
+  const stackedNav = matchMedia('(max-width: 520px)');
+  let activeLink;
+
+  function positionMark(animate = false) {
+    mark.hidden = false;
+    const x = activeLink.offsetLeft + (stackedNav.matches ? (activeLink.offsetWidth - mark.offsetWidth) / 2 : 0);
+    const y = activeLink.offsetTop + activeLink.offsetHeight - 2;
+    mark.classList.toggle('is-moving', animate);
+    mark.style.transform = `translate(${x}px, ${y}px)`;
+  }
 
   function renderSection() {
     const requested = window.location.hash.slice(1);
-    if (requested === 'content') return;
+    if (requested === 'content' && activeLink) return;
     const active = allowed.has(requested) ? requested : 'about';
-    const changed = activeSection && activeSection !== active;
-    if (activeSection === active) return;
-    activeSection = active;
-    sectionAnimations.forEach(animation => animation.cancel());
-    sectionAnimations = [];
-    for (const panel of panels) panel.hidden = panel.id !== active;
+    const nextLink = links.find(link => link.hash === `#${active}`);
+    if (activeLink === nextLink) return;
+    const animate = Boolean(activeLink);
+    activeLink = nextLink;
     for (const link of links) {
-      if (link.hash === `#${active}`) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
+      if (link !== activeLink) link.removeAttribute('aria-current');
     }
-    if (changed && !reducedMotion.matches) {
-      const panel = panels.find(candidate => candidate.id === active);
-      const heading = panel.querySelector('h2');
-      if (!heading?.animate) return;
-      const stackedNav = matchMedia('(max-width: 520px)').matches;
-      sectionAnimations.push(heading.animate([
-        { opacity: 0, transform: stackedNav ? 'translateY(-10px)' : 'translateX(-22px)' },
-        { opacity: 1, transform: 'none' }
-      ], { duration: 950, easing: 'cubic-bezier(.42,0,.35,1)' }));
-      for (const child of panel.children) {
-        if (child === heading) continue;
-        sectionAnimations.push(child.animate([{ opacity: 0 }, { opacity: 1 }],
-          { duration: 560, delay: 175, fill: 'backwards', easing: 'ease-in-out' }));
-      }
-    }
+    activeLink.setAttribute('aria-current', 'page');
+    for (const panel of panels) panel.hidden = panel.id !== active;
+    positionMark(animate);
   }
 
   for (const link of document.querySelectorAll('a[href^="#"]')) {
@@ -45,7 +41,6 @@
       event.preventDefault();
       if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
       renderSection();
-      const sectionLayout = document.querySelector('.section-layout');
       if (link.closest('.header-links') ||
           (link.closest('.navigation') && window.scrollY > sectionLayout.offsetTop)) {
         sectionLayout.scrollIntoView({
@@ -58,6 +53,8 @@
   window.addEventListener('popstate', renderSection);
   window.addEventListener('hashchange', renderSection);
   renderSection();
+  new ResizeObserver(() => positionMark()).observe(navigation);
+  stackedNav.addEventListener('change', () => positionMark());
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const themeSwitch = document.querySelector('.theme-switch');
@@ -90,4 +87,65 @@
   window.addEventListener('storage', event => {
     if (event.key === 'portfolio-theme' || event.key === null) setTheme(event.newValue);
   });
+
+  const copyButton = document.querySelector('.copy-email');
+  const copyStatus = document.querySelector('.copy-status');
+  if (navigator.clipboard?.writeText) {
+    copyButton.hidden = false;
+    let copying = false;
+    let resetCopy;
+    copyButton.addEventListener('click', async () => {
+      if (copying) return;
+      copying = true;
+      clearTimeout(resetCopy);
+      delete copyButton.dataset.copied;
+      copyStatus.textContent = '';
+      delete copyStatus.dataset.error;
+      try {
+        const address = copyButton.previousElementSibling.querySelector('.contact-detail').textContent.trim();
+        await navigator.clipboard.writeText(address);
+        copyButton.dataset.copied = '';
+        copyStatus.textContent = 'Email address copied.';
+        resetCopy = setTimeout(() => {
+          delete copyButton.dataset.copied;
+          copyStatus.textContent = '';
+        }, 2200);
+      } catch {
+        copyStatus.dataset.error = '';
+        copyStatus.textContent = 'Could not copy. You can select the address to copy it.';
+      } finally {
+        copying = false;
+      }
+    });
+  }
+
+  const preview = document.querySelector('.resume-preview');
+  const sheet = preview.querySelector('img');
+  const tiltAllowed = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
+  let tiltFrame = 0;
+  let pointerX, pointerY;
+
+  preview.addEventListener('pointermove', event => {
+    if (!tiltAllowed.matches || event.pointerType !== 'mouse') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (tiltFrame) return;
+    tiltFrame = requestAnimationFrame(() => {
+      tiltFrame = 0;
+      const { left, top, width, height } = preview.getBoundingClientRect();
+      if (!width || !height) return;
+      const x = Math.max(-1, Math.min(1, (pointerX - left) / width * 2 - 1));
+      const y = Math.max(-1, Math.min(1, (pointerY - top) / height * 2 - 1));
+      sheet.style.transform = `perspective(1400px) rotateX(${-y * 2}deg) rotateY(${x * 2}deg)`;
+    });
+  }, { passive: true });
+
+  function resetTilt() {
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    sheet.style.transform = '';
+  }
+  preview.addEventListener('pointerleave', resetTilt);
+  preview.addEventListener('pointercancel', resetTilt);
+  tiltAllowed.addEventListener('change', resetTilt);
 })();
