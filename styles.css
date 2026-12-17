@@ -219,7 +219,22 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 @media(max-width:520px){.navigation{grid-template-columns:repeat(3,1fr);row-gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opening .header,.opening .hero-copy>.eyebrow,.opening .hero-note,.opening .hero-bio,.opening .social-links,.opening .portrait,.opening .section-layout,.opening footer{opacity:1;pointer-events:auto}.opening:not(.opening-play) #name{visibility:visible}}
 
-.social-links{display:flex;align-items:center;gap:6px;margin:18px 0 0 -10px}.social-links a{display:grid;place-items:center;width:42px;height:42px;color:var(--muted);border-radius:50%;transition:background-color .2s}.social-links a:hover{color:var(--ink);background:var(--line)}.social-links svg{width:21px;height:21px}
+.social-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:18px 0 0 -10px}
+.social-links a{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  color:var(--muted);transition:background-color 160ms ease-out;
+}
+.social-links svg{width:21px;height:21px}
+.social-links a:is(:focus-visible,:active){color:var(--ink);background:var(--line)}
+.social-links a:focus-visible{--icon-lift:-5px}
+.social-links :where(a:has(+ a:focus-visible),a:focus-visible + a){--icon-lift:-2px}
+@media(hover:hover) and (pointer:fine){
+  .social-links a:hover{--icon-lift:-5px;color:var(--ink);background:var(--line)}
+  .social-links :where(a:has(+ a:hover),a:hover + a){--icon-lift:-2px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .social-links svg{transform:translateY(var(--icon-lift,0px));transition:transform 160ms cubic-bezier(.22,.64,.33,1)}
+}
 .contact-links{list-style:none;margin:24px 0 0;padding:0}.contact-links li{border-top:1px solid var(--line)}.contact-links a{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;padding:17px 0;font-size:17px}.contact-detail{color:var(--muted);overflow-wrap:anywhere}
 .contact-links a:is(:hover,:focus-visible) .contact-detail{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:520px){.contact-links a{font-size:16px;gap:8px}.social-links{margin-top:14px}}
