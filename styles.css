@@ -1,9 +1,28 @@
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #151d25;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1eee8;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3d8dc;
+}
 :root {
   color-scheme: dark;
   --paper: #151d25; --ink: #f1eee8; --muted: #d3d8dc; --quiet: #b2bdc6;
+  --scene-duration: 550ms;
+  --scene-fade: var(--scene-duration) ease-in-out;
+  --ink-switch: calc(var(--scene-duration) / 2) step-end;
+  /* Swap the text palette halfway through the background fade. */
+  transition: --paper var(--scene-fade), --ink var(--ink-switch), --muted var(--ink-switch);
   --mountain-art: url("assets/mount-charleston-night.webp");
   --portrait-border: #313941;
-  --sky-art: url("assets/night-pencil-sky.png");
   --line: #ffffff24; --accent: #c9c0af;
   --ridge-back: #303e50; --ridge-mid: #253746; --ridge-front: #1b2a35; --firefly: #ffe9a8;
   --scene-orb: #e5dfce; --scene-bird: #b2bdc6;
@@ -14,7 +33,6 @@
   --paper: #f2f5ed; --ink: #263b32; --muted: #475b4e; --quiet: #556b5b;
   --mountain-art: url("assets/mount-charleston-day.webp");
   --portrait-border: #fbfaf4;
-  --sky-art: url("assets/day-pencil-sky.png");
   --line: #263b3230; --accent: #526d49;
   --ridge-back: #9cb79b; --ridge-mid: #729567; --ridge-front: #4c744c;
   --scene-orb: #dda943; --scene-bird: #28463a;
@@ -33,7 +51,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 .header-note{color:var(--muted)}.edition{text-transform:uppercase}
 .header-controls{display:flex;align-items:center;gap:24px;justify-self:end}
 .theme-switch{display:flex;align-items:center;gap:2px}
-.scene-choice{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:var(--muted);opacity:.48;cursor:pointer;transition:color .18s,opacity .18s}
+.scene-choice{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:var(--muted);opacity:.48;cursor:pointer;transition:opacity .18s}
 .scene-choice svg{width:18px;height:18px;transition:transform .16s ease-out}
 .scene-choice:active svg{transform:scale(.86)}
 .scene-choice[aria-pressed="true"],.scene-choice:hover{color:var(--ink);opacity:1}
@@ -48,7 +66,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 .portrait{margin:0;max-width:350px;width:100%;justify-self:end;transform:rotate(2deg)}
 .portrait-frame{border-radius:18px;overflow:hidden;border:3px solid var(--portrait-border)}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:32/38;object-fit:cover}
-.hero-scene{position:relative;isolation:isolate;--landscape-height:180px;--scene-fade:550ms ease-in-out}
+.hero-scene{position:relative;isolation:isolate;--landscape-height:180px}
 .scene-backdrop{
   position:absolute;
   inset:0 auto 0 50%;
@@ -56,8 +74,11 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
   transform:translateX(-50%);
   z-index:-1;
   pointer-events:none;
-  background:var(--sky-art) center / 100% 100% no-repeat;
+  mask-image:linear-gradient(transparent,#000 32px,#000 calc(100% - 36px),transparent),
+    linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+  mask-composite:intersect;
 }
+.scene-backdrop .scene-art{background:var(--sky-art) center / 100% 100% no-repeat}
 .opening .scene-backdrop{opacity:0}
 .night-landscape{
   position:relative;
@@ -74,24 +95,39 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 }
 .scene-art{position:absolute;inset:0;opacity:0;transition:opacity var(--scene-fade)}
 .scene-art[data-lighting="dark"]{
+  --sky-art:url("assets/night-pencil-sky.png");
   --summit-art:url("assets/mount-charleston-night.svg#summit-view");
   --forest-art:url("assets/mount-charleston-night.svg#forest-view");
   --orb-art:url("assets/night-pencil-moon.png");
   --orb-opacity:.8;
-  --orb-rest:translate(-5px,5px) rotate(-10deg);
+  --orb-rest:translate(-35%,60%) rotate(-14deg);
 }
 .scene-art[data-lighting="light"]{
+  --sky-art:url("assets/day-pencil-sky.png");
   --summit-art:url("assets/mount-charleston-day.svg#summit-view");
   --forest-art:url("assets/mount-charleston-day.svg#forest-view");
   --orb-art:url("assets/day-pencil-sun.png");
   --orb-opacity:.95;
-  --orb-rest:translate(8px,9px) rotate(12deg);
+  --orb-rest:translate(55%,88%) rotate(18deg);
 }
 :root[data-theme="dark"] .scene-art[data-lighting="dark"],
 :root[data-theme="light"] .scene-art[data-lighting="light"]{opacity:1}
 .scene-ridges .scene-art::before,.scene-ridges .scene-art::after{content:"";position:absolute;inset:0;background:center / 100% 100% no-repeat}
 .scene-ridges .scene-art::before{background-image:var(--summit-art);transform:translateX(calc(var(--forest-offset,0px) * .27))}
 .scene-ridges .scene-art::after{background-image:var(--forest-art);transform:translateX(var(--forest-offset,0px))}
+@supports(mask-image:linear-gradient(#000,transparent)){
+  /* The opposite masks meet at the moving edge between the two drawings. */
+  .scene-ridges .scene-art{
+    opacity:1;
+    mask-size:300% 100%;
+    mask-position:100% 0;
+    mask-repeat:no-repeat;
+    transition:mask-position 680ms ease-in-out;
+  }
+  .scene-ridges .scene-art[data-lighting="dark"]{mask-image:linear-gradient(90deg,transparent 41%,#000 59%)}
+  .scene-ridges .scene-art[data-lighting="light"]{mask-image:linear-gradient(90deg,#000 41%,transparent 59%)}
+  :root[data-theme="light"] .scene-ridges .scene-art{mask-position:0 0}
+}
 @media(any-hover:hover) and (prefers-reduced-motion:no-preference){
   .scene-ridges .scene-art::before,.scene-ridges .scene-art::after{inset-inline:-18px}
 }
@@ -106,6 +142,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 }
 .scene-orb .scene-art{
   background:var(--orb-art) center / contain no-repeat;
+  transform-origin:50% 115%;
   transform:var(--orb-rest);
   transition:transform var(--scene-fade),opacity var(--scene-fade);
 }
@@ -144,7 +181,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 .portrait figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
 .section-layout{display:grid;grid-template-columns:1fr 1.7fr;gap:12%;padding:28px 0 64px;scroll-margin-top:24px}
 .navigation{display:flex;flex-direction:column;align-self:start;position:relative}
-.navigation a{display:flex;align-items:baseline;padding:12px 0;color:var(--muted);font-family:Georgia,'Times New Roman',serif;font-size:30px;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);position:relative;transition:color .2s}
+.navigation a{display:flex;align-items:baseline;padding:12px 0;color:var(--muted);font-family:Georgia,'Times New Roman',serif;font-size:30px;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);position:relative}
 .navigation a:first-child{padding-top:0}
 .navigation a[aria-current],.navigation a:hover{color:var(--ink)}
 .navigation-mark,.navigation a[aria-current]::after{
@@ -182,7 +219,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 @media(max-width:520px){.navigation{grid-template-columns:repeat(3,1fr);row-gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opening .header,.opening .hero-copy>.eyebrow,.opening .hero-note,.opening .hero-bio,.opening .social-links,.opening .portrait,.opening .section-layout,.opening footer{opacity:1;pointer-events:auto}.opening:not(.opening-play) #name{visibility:visible}}
 
-.social-links{display:flex;align-items:center;gap:6px;margin:18px 0 0 -10px}.social-links a{display:grid;place-items:center;width:42px;height:42px;color:var(--muted);border-radius:50%;transition:color .2s,background .2s}.social-links a:hover{color:var(--ink);background:var(--line)}.social-links svg{width:21px;height:21px}
+.social-links{display:flex;align-items:center;gap:6px;margin:18px 0 0 -10px}.social-links a{display:grid;place-items:center;width:42px;height:42px;color:var(--muted);border-radius:50%;transition:background-color .2s}.social-links a:hover{color:var(--ink);background:var(--line)}.social-links svg{width:21px;height:21px}
 .contact-links{list-style:none;margin:24px 0 0;padding:0}.contact-links li{border-top:1px solid var(--line)}.contact-links a{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;padding:17px 0;font-size:17px}.contact-detail{color:var(--muted);overflow-wrap:anywhere}
 .contact-links a:is(:hover,:focus-visible) .contact-detail{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:520px){.contact-links a{font-size:16px;gap:8px}.social-links{margin-top:14px}}

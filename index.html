@@ -33,7 +33,7 @@
       window.openingFallback = setTimeout(() => document.documentElement.classList.remove('opening'), 4000);
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=42">
+  <link rel="stylesheet" href="styles.css?v=44">
   <script src="script.js?v=23" defer></script>
   <script src="opening.js?v=8" defer></script>
   <script src="landscape.js?v=18" defer></script>
@@ -64,7 +64,10 @@
     </header>
     <main id="content" tabindex="-1">
       <div class="hero-scene">
-      <div class="scene-backdrop" aria-hidden="true"></div>
+      <div class="scene-backdrop" aria-hidden="true">
+        <div class="scene-art" data-lighting="dark"></div>
+        <div class="scene-art" data-lighting="light"></div>
+      </div>
       <section class="hero" aria-labelledby="name">
         <div class="hero-copy">
           <p class="eyebrow">Hello, I'm</p>
