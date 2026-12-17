@@ -48,7 +48,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 .portrait{margin:0;max-width:350px;width:100%;justify-self:end;transform:rotate(2deg)}
 .portrait-frame{border-radius:18px;overflow:hidden;border:3px solid var(--portrait-border)}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:32/38;object-fit:cover}
-.hero-scene{position:relative;isolation:isolate;--landscape-height:180px}
+.hero-scene{position:relative;isolation:isolate;--landscape-height:180px;--scene-fade:550ms ease-in-out}
 .scene-backdrop{
   position:absolute;
   inset:0 auto 0 50%;
@@ -72,7 +72,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
   mask-image:linear-gradient(#000 57%,#000a 80%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   mask-composite:intersect;
 }
-.scene-art{position:absolute;inset:0;opacity:0;transition:opacity 240ms ease-in-out}
+.scene-art{position:absolute;inset:0;opacity:0;transition:opacity var(--scene-fade)}
 .scene-art[data-lighting="dark"]{
   --summit-art:url("assets/mount-charleston-night.svg#summit-view");
   --forest-art:url("assets/mount-charleston-night.svg#forest-view");
@@ -107,7 +107,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 .scene-orb .scene-art{
   background:var(--orb-art) center / contain no-repeat;
   transform:var(--orb-rest);
-  transition:transform 240ms ease-in-out,opacity 200ms ease-in-out;
+  transition:transform var(--scene-fade),opacity var(--scene-fade);
 }
 :root[data-theme="dark"] .scene-orb [data-lighting="dark"],
 :root[data-theme="light"] .scene-orb [data-lighting="light"]{opacity:var(--orb-opacity);transform:none}
@@ -130,7 +130,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 .scene-cloud:nth-child(even){opacity:.58}
 .scene-star{width:31px;height:1px;transform-origin:left center;background:linear-gradient(to right,transparent,var(--scene-orb))}
 .scene-fly,.scene-fly svg{width:28px;height:28px}
-.fly-glow,.fly-insect,.fly-bird{transition:opacity 180ms ease-in-out}
+.fly-glow,.fly-insect,.fly-bird{transition:opacity var(--scene-fade)}
 .fly-glow{position:absolute;inset:-2px;background:radial-gradient(circle,var(--firefly),transparent 70%);opacity:.43}
 .fly-insect{fill:var(--firefly);transform:scale(1.13)}
 .fly-wing{fill:var(--muted);opacity:.62}
@@ -183,23 +183,27 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opening .header,.opening .hero-copy>.eyebrow,.opening .hero-note,.opening .hero-bio,.opening .social-links,.opening .portrait,.opening .section-layout,.opening footer{opacity:1;pointer-events:auto}.opening:not(.opening-play) #name{visibility:visible}}
 
 .social-links{display:flex;align-items:center;gap:6px;margin:18px 0 0 -10px}.social-links a{display:grid;place-items:center;width:42px;height:42px;color:var(--muted);border-radius:50%;transition:color .2s,background .2s}.social-links a:hover{color:var(--ink);background:var(--line)}.social-links svg{width:21px;height:21px}
-.contact-links{list-style:none;margin:24px 0 0;padding:0}.contact-links li{border-top:1px solid var(--line)}.contact-links a{display:grid;grid-template-columns:80px 1fr auto;gap:12px;align-items:center;padding:17px 0;font-size:17px}.contact-detail{color:var(--muted);overflow-wrap:anywhere}.contact-links a:hover .contact-detail{color:var(--ink)}
-@media(max-width:520px){.contact-links a{grid-template-columns:80px minmax(0,1fr) auto;font-size:16px;gap:8px}.social-links{margin-top:14px}}
-.contact-email:has(.copy-email:not([hidden])){display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
-.contact-email a{flex:1 1 245px;min-width:0}
+.contact-links{list-style:none;margin:24px 0 0;padding:0}.contact-links li{border-top:1px solid var(--line)}.contact-links a{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;padding:17px 0;font-size:17px}.contact-detail{color:var(--muted);overflow-wrap:anywhere}
+.contact-links a:is(:hover,:focus-visible) .contact-detail{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:520px){.contact-links a{font-size:16px;gap:8px}.social-links{margin-top:14px}}
+.contact-email:has(.copy-email:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;column-gap:8px}
+@media(max-width:360px){.contact-email a{grid-template-columns:1fr;gap:3px}}
 .copy-email{
-  display:grid;place-items:center;min-height:44px;margin-block:4px;margin-inline-start:auto;padding:0 12px;
-  border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);
-  font:inherit;font-size:14px;cursor:pointer;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;
 }
-.copy-email:hover,.copy-email:focus-visible{border-color:var(--accent)}
-.copy-email>span{grid-area:1/1}
-.copy-confirmation{display:inline-flex;align-items:center;gap:4px;visibility:hidden}
+.copy-email:is(:hover,:focus-visible){color:var(--ink);background:var(--line)}
+.copy-email:focus-visible{outline-offset:1px}
+.copy-email svg{
+  grid-area:1/1;width:18px;height:18px;
+  fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+}
+.copy-confirmation{visibility:hidden;color:var(--accent)}
 .copy-confirmation path{stroke-dasharray:1;stroke-dashoffset:1}
-.copy-email[data-copied]>span:first-child{visibility:hidden}
+.copy-email[data-copied] .copy-icon{visibility:hidden}
 .copy-email[data-copied] .copy-confirmation{visibility:visible}
-.copy-email[data-copied] path{stroke-dashoffset:0;transition:stroke-dashoffset 180ms ease-out}
-.copy-status{flex-basis:100%;margin-bottom:8px;color:var(--muted);font-size:14px}
+.copy-email[data-copied] .copy-confirmation path{stroke-dashoffset:0;transition:stroke-dashoffset 180ms ease-out}
+.copy-status{grid-column:1/-1;margin-bottom:8px;color:var(--muted);font-size:14px}
 .copy-status:not([data-error]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .text-link{display:inline-flex;gap:16px;align-items:center;font-size:17px;border-bottom:1px solid var(--line);padding-bottom:7px}.text-link:hover{border-color:var(--ink)}.education-school{font-size:22px;font-weight:400;margin:0 0 14px}@media(max-width:760px){.hero-bio{font-size:16px}}

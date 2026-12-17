@@ -88,35 +88,37 @@
     if (event.key === 'portfolio-theme' || event.key === null) setTheme(event.newValue);
   });
 
-  const copyButton = document.querySelector('.copy-email');
-  const copyStatus = document.querySelector('.copy-status');
   if (navigator.clipboard?.writeText) {
-    copyButton.hidden = false;
-    let copying = false;
-    let resetCopy;
-    copyButton.addEventListener('click', async () => {
-      if (copying) return;
-      copying = true;
-      clearTimeout(resetCopy);
-      delete copyButton.dataset.copied;
-      copyStatus.textContent = '';
-      delete copyStatus.dataset.error;
-      try {
-        const address = copyButton.previousElementSibling.querySelector('.contact-detail').textContent.trim();
-        await navigator.clipboard.writeText(address);
-        copyButton.dataset.copied = '';
-        copyStatus.textContent = 'Email address copied.';
-        resetCopy = setTimeout(() => {
-          delete copyButton.dataset.copied;
-          copyStatus.textContent = '';
-        }, 2200);
-      } catch {
-        copyStatus.dataset.error = '';
-        copyStatus.textContent = 'Could not copy. You can select the address to copy it.';
-      } finally {
-        copying = false;
-      }
-    });
+    for (const row of document.querySelectorAll('.contact-email')) {
+      const button = row.querySelector('.copy-email');
+      const status = row.querySelector('.copy-status');
+      const address = row.querySelector('.contact-detail').textContent.trim();
+      button.hidden = false;
+      let copying = false;
+      let resetCopy;
+      button.addEventListener('click', async () => {
+        if (copying) return;
+        copying = true;
+        clearTimeout(resetCopy);
+        delete button.dataset.copied;
+        status.textContent = '';
+        delete status.dataset.error;
+        try {
+          await navigator.clipboard.writeText(address);
+          button.dataset.copied = '';
+          status.textContent = `Copied ${address}.`;
+          resetCopy = setTimeout(() => {
+            delete button.dataset.copied;
+            status.textContent = '';
+          }, 2200);
+        } catch {
+          status.dataset.error = '';
+          status.textContent = 'Could not copy. You can select the address to copy it.';
+        } finally {
+          copying = false;
+        }
+      });
+    }
   }
 
   const preview = document.querySelector('.resume-preview');
