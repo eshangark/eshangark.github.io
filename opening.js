@@ -60,7 +60,9 @@
       ], { duration: nameDuration, fill: 'both' });
       animations.push(travel);
 
-      function reveal(element, delay, duration, rise = 0) {
+      // Reveal the page during the last part of the name's movement.
+      const revealStart = nameDuration - 360;
+      function reveal(element, offset = 0, rise = 0) {
         const from = { opacity: 0 };
         const to = { opacity: 1 };
         if (rise) {
@@ -68,17 +70,17 @@
           to.transform = 'none';
         }
         animations.push(element.animate([from, to], {
-          duration, delay: nameDuration + delay, fill: 'both', easing: 'ease-out'
+          duration: 540, delay: revealStart + offset, fill: 'both', easing: 'ease-in-out'
         }));
       }
-      document.querySelectorAll('.scene-backdrop, .night-landscape, .scene-canvas, .scene-motion, .scene-orb, .header, .portrait, .section-layout, footer').forEach(element => {
-        reveal(element, 0, 255);
+      document.querySelectorAll('.scene-backdrop, .night-landscape, .scene-motion, .scene-orb, .header, .portrait, .section-layout, footer').forEach(element => {
+        reveal(element);
       });
       document.querySelectorAll('.hero-copy>.eyebrow, .hero-note, .hero-bio').forEach(element => {
-        reveal(element, 55, 245, 5);
+        reveal(element, 0, 5);
       });
       document.querySelectorAll('.social-links a').forEach((link, index) => {
-        reveal(link, 135 + index * 32, 205, 4);
+        reveal(link, 50 + index * 12, 4);
       });
       root.classList.add('opening-play');
       let lastTick = -100;
