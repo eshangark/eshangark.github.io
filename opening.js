@@ -52,24 +52,33 @@
           letters.push({ slot, letter, index: letters.length });
         });
       }
+      const nameDuration = 2200;
       const travel = heading.animate([
         { transform: centered },
         { transform: centered, offset: .65, easing: 'cubic-bezier(.65,0,.2,1)' },
         { transform: 'none' }
-      ], { duration: 2200, fill: 'both' });
+      ], { duration: nameDuration, fill: 'both' });
       animations.push(travel);
-      const groups = [
-        '.scene-backdrop, .night-landscape, .scene-canvas, .scene-motion, .scene-orb, .hero-copy>.eyebrow, .hero-note, .hero-bio, .social-links',
-        '.header, .portrait',
-        '.section-layout, footer'
-      ];
-      groups.forEach((selector, index) => {
-        document.querySelectorAll(selector).forEach(element => {
-          animations.push(element.animate([
-            { opacity: 0 },
-            { opacity: 1 }
-          ], { duration: 650, delay: 1750 + index * 130, fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' }));
-        });
+
+      function reveal(element, delay, duration, rise = 0) {
+        const from = { opacity: 0 };
+        const to = { opacity: 1 };
+        if (rise) {
+          from.transform = `translateY(${rise}px)`;
+          to.transform = 'none';
+        }
+        animations.push(element.animate([from, to], {
+          duration, delay: nameDuration + delay, fill: 'both', easing: 'ease-out'
+        }));
+      }
+      document.querySelectorAll('.scene-backdrop, .night-landscape, .scene-canvas, .scene-motion, .scene-orb, .header, .portrait, .section-layout, footer').forEach(element => {
+        reveal(element, 0, 255);
+      });
+      document.querySelectorAll('.hero-copy>.eyebrow, .hero-note, .hero-bio').forEach(element => {
+        reveal(element, 55, 245, 5);
+      });
+      document.querySelectorAll('.social-links a').forEach((link, index) => {
+        reveal(link, 135 + index * 32, 205, 4);
       });
       root.classList.add('opening-play');
       let lastTick = -100;
