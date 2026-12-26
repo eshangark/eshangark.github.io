@@ -318,3 +318,27 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   .school .entry-copy,.school details{grid-column:1/-1}
 }
 @media(max-width:540px){.courses{grid-template-columns:1fr}}
+
+/* Night sky links sit in the clear space above the ridge. */
+.constellations{display:flex;justify-content:space-around;align-items:center;position:relative;z-index:1;height:52px;margin-top:10px;transition:opacity var(--scene-fade)}
+:root[data-theme="light"] .constellations{display:none}
+.opening .constellations{opacity:0;visibility:hidden}
+.constellations a{position:relative;display:grid;place-items:center;width:clamp(44px,6vw,76px);height:52px;color:#dce5f1}
+.constellations a:nth-child(1){top:9px;rotate:-8deg}
+.constellations a:nth-child(2){top:-12px;rotate:6deg}
+.constellations a:nth-child(3){top:4px;rotate:9deg}
+.constellations a:nth-child(4){top:-9px;rotate:-6deg}
+.constellations a:nth-child(5){top:1px;rotate:12deg}
+.constellations a:nth-child(6){top:-10px;rotate:-5deg}
+.constellations svg{width:73%;overflow:visible;opacity:.76;transition:transform .28s,opacity .28s;fill:currentColor;filter:drop-shadow(0 0 2px #bdd9ff80)}
+.constellations polyline{fill:none;stroke:currentColor;stroke-width:.85;opacity:.27;transition:opacity .28s}
+.constellations span{position:absolute;bottom:94%;font:15px Georgia;opacity:0;pointer-events:none;transition:opacity .2s;rotate:0deg;text-shadow:0 1px 5px #151d25}
+.constellations a:is(:hover,:focus-visible,:active){color:#ffe3ac;rotate:0deg}
+.constellations a:is(:hover,:focus-visible,:active) svg{opacity:1;transform:scale(1.18);filter:drop-shadow(0 0 4px #ffdb8780)}
+.constellations a:is(:hover,:focus-visible,:active) :is(polyline,span){opacity:1}
+.panel{scroll-margin-top:28px}
+@media(max-width:760px){
+  .constellations{margin-top:12px}
+  .constellations polyline{opacity:.52}
+  .constellations span{font-size:12px}
+}
