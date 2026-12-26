@@ -319,9 +319,15 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 }
 @media(max-width:540px){.courses{grid-template-columns:1fr}}
 
+/* Keep the faint stars inside the existing night artwork, above the ridge. */
+.scene-backdrop [data-lighting="dark"]::after{
+  content:"";position:absolute;inset:0 0 var(--landscape-height);
+  background:url("assets/night-stars.svg") center bottom / 920px 460px repeat;
+}
+
 /* Scatter the stars between the portrait, the introduction and the ridge. */
 .constellations{
-  position:relative;z-index:1;height:clamp(116px,12vw,160px);
+  position:absolute;inset:0 0 var(--landscape-height);z-index:1;
   --size:clamp(70px,7.2vw,94px);
   transition:opacity var(--scene-fade);pointer-events:none;
 }
@@ -332,12 +338,12 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   display:grid;place-items:center;width:var(--size);aspect-ratio:1;
   color:#dce5f1;pointer-events:auto;border-radius:50%;
 }
-.constellations a:nth-child(1){--x:3%;--y:70%;--tilt:-9deg}
-.constellations a:nth-child(2){--x:21%;--y:12%;--tilt:7deg}
-.constellations a:nth-child(3){--x:47%;--y:-40%;--tilt:10deg}
-.constellations a:nth-child(4){--x:53%;--y:-260px;--tilt:-8deg}
-.constellations a:nth-child(5){--x:67%;--y:40%;--tilt:13deg}
-.constellations a:nth-child(6){--x:97%;--y:26%;--tilt:-6deg}
+.constellations a:nth-child(1){--x:9%;--y:calc(100% + 28px);--tilt:-9deg}
+.constellations a:nth-child(2){--x:26%;--y:99%;--tilt:7deg}
+.constellations a:nth-child(3){--x:46%;--y:calc(100% - 67px);--tilt:10deg}
+.constellations a:nth-child(4){--x:53%;--y:42%;--tilt:-8deg}
+.constellations a:nth-child(5){--x:65%;--y:calc(100% + 4px);--tilt:13deg}
+.constellations a:nth-child(6){--x:90%;--y:calc(100% + 20px);--tilt:-6deg}
 .constellations svg{
   width:91%;rotate:var(--tilt);overflow:visible;opacity:.79;fill:currentColor;
   transition:scale .28s,opacity .28s;filter:drop-shadow(0 0 2px #bdd9ff80);
@@ -351,25 +357,38 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 .constellations a:is(:hover,:focus-visible,:active){color:#ffe3ac}
 .constellations a:is(:hover,:focus-visible,:active) svg{opacity:1;scale:1.12;filter:drop-shadow(0 0 4px #ffdb8780)}
 .constellations a:is(:hover,:focus-visible,:active) :is(polyline,span){opacity:1}
-.panel{scroll-margin-top:28px}
-@media(min-width:821px){
-  .constellations{margin-bottom:clamp(-55px,calc(100svh - 805px),-22px)}
-}
 @media(min-width:1100px){
-  .constellations a:nth-child(4){--x:54%;--y:-195px}
-  .constellations a:nth-child(3){--x:39%;--y:-30%}
+  .constellations a:nth-child(4){--x:55%;--y:51%}
+  .constellations a:nth-child(3){--x:43%;--y:82%}
+}
+@media(min-width:821px) and (max-width:1099px){
+  .constellations a:nth-child(6){--x:82%;--y:calc(100% + 36px)}
 }
 @media(max-width:820px){
-  .constellations{height:188px;--size:clamp(58px,11vw,72px)}
-  .constellations a:nth-child(1){--x:10%;--y:65%}
-  .constellations a:nth-child(2){--x:22%;--y:15%}
-  .constellations a:nth-child(3){--x:44%;--y:75%}
-  .constellations a:nth-child(4){--x:55%;--y:29%}
-  .constellations a:nth-child(5){--x:81%;--y:69%}
-  .constellations a:nth-child(6){--x:88%;--y:14%}
+  .constellations{--size:clamp(48px,8vw,60px)}
+  .constellations a:nth-child(2){--x:22%;--y:calc(100% + 28px)}
+  .constellations a:nth-child(3){--x:41%;--y:96%}
+  .constellations a:nth-child(4){--x:53%;--y:23%}
+  .constellations a:nth-child(5){--x:65%;--y:calc(100% - 7px)}
+  .constellations a:nth-child(6){--x:94%;--y:calc(100% + 35px)}
   .constellations polyline{opacity:.5}
-  .constellations span{font-size:13px;bottom:auto;top:100%}
+  .constellations span{font-size:12px}
+}
+@media(max-width:520px){
+  .constellations a:nth-child(2){--x:84%;--y:42%}
+  .constellations a:nth-child(4){--x:94%;--y:20%}
+  .constellations a:nth-child(3){--x:34%;--y:calc(100% + 10px)}
+  .constellations a:nth-child(5){--x:64%;--y:calc(100% + 4px)}
+}
+@media(min-width:390px) and (max-width:520px){
+  .constellations a:nth-child(5){--x:94%;--y:77%}
 }
 @media(hover:none){
-  .constellations span{opacity:.86;font-size:13px}
+  .constellations span{opacity:.86;font-size:12px}
+}
+.constellations a:nth-child(2) span{top:96%}
+.constellations a:nth-child(3) span,.constellations a:nth-child(5) span{bottom:auto;top:96%}
+#projects-title .project-count{
+  display:inline-block;margin-left:16px;color:var(--accent);
+  font:14px/1.5 Arial,sans-serif;letter-spacing:0;vertical-align:middle;
 }
