@@ -50,6 +50,7 @@
     for (const points of link.dataset.stars.split('|')) {
       const stroke = document.createElementNS(svgNS, 'polyline');
       stroke.setAttribute('points', points);
+      stroke.setAttribute('pathLength', '1');
       sky.append(stroke);
       for (const point of points.split(' ')) stars.add(point);
     }
@@ -61,6 +62,8 @@
       star.setAttribute('cx', x);
       star.setAttribute('cy', y);
       star.setAttribute('r', 1.05 + (Number(x) % 4) * .12);
+      star.style.animationDelay = '-' + Math.random() * 6 + 's';
+      star.style.animationDuration = 3.5 + Math.random() * 3 + 's';
       sky.append(star);
     }
     const label = document.createElement('span');

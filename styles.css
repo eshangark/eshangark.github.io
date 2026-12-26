@@ -349,6 +349,23 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   transition:scale .28s,opacity .28s;filter:drop-shadow(0 0 2px #bdd9ff80);
 }
 .constellations polyline{fill:none;stroke:currentColor;stroke-width:.7;opacity:.34;transition:opacity .28s}
+@keyframes star-twinkle{
+  0%,60%,100%{transform:scale(1)}
+  80%{transform:scale(1.32)}
+}
+@keyframes trace-stars{
+  from{stroke-dashoffset:1}
+  to{stroke-dashoffset:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .constellations circle{
+    transform-box:fill-box;transform-origin:center;
+    animation:star-twinkle 5s ease-in-out infinite;
+  }
+  .constellations a:is(:hover,:focus-visible,:active) polyline{
+    stroke-dasharray:1;animation:trace-stars .68s ease-out both;
+  }
+}
 .constellations span{
   position:absolute;bottom:100%;font:15px Georgia;opacity:0;pointer-events:none;
   transition:opacity .2s;text-shadow:0 1px 5px #151d25;

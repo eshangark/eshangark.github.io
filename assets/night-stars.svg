@@ -1,4 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" fill="#e1edff">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      circle {
+        transform-box:fill-box; transform-origin:center;
+        animation:twinkle 5s ease-in-out infinite;
+      }
+      circle:nth-child(2n) { animation-duration:4.2s }
+      circle:nth-child(3n) { animation-duration:6.3s }
+      circle:nth-child(4n+1) { animation-delay:-1.3s }
+      circle:nth-child(4n+2) { animation-delay:-2.6s }
+      circle:nth-child(4n+3) { animation-delay:-3.8s }
+      g:last-child circle:nth-child(odd) { animation-delay:-.7s }
+    }
+    @keyframes twinkle {
+      0%,55%,100% { transform:scale(1) }
+      77% { transform:scale(1.45) }
+    }
+  </style>
   <g opacity=".38">
     <circle cx="51" cy="97" r="1.2"/>
     <circle cx="113" cy="224" r="1.0"/>
