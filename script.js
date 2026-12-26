@@ -34,6 +34,40 @@
     positionMark(animate);
   }
 
+  const projects = document.getElementById('projects');
+  const projectCount = document.createElement('span');
+  projectCount.className = 'project-count';
+  projectCount.textContent = 'Scroll for all ' + projects.querySelectorAll('.entry').length + ' ↓';
+  projects.querySelector('h2').append(projectCount);
+
+  // A shared coordinate is a single star even where strokes meet.
+  const svgNS = 'http://www.w3.org/2000/svg';
+  for (const link of document.querySelectorAll('.constellations a')) {
+    const sky = document.createElementNS(svgNS, 'svg');
+    sky.setAttribute('viewBox', '0 0 48 44');
+    sky.setAttribute('aria-hidden', 'true');
+    const stars = new Set();
+    for (const points of link.dataset.stars.split('|')) {
+      const stroke = document.createElementNS(svgNS, 'polyline');
+      stroke.setAttribute('points', points);
+      sky.append(stroke);
+      for (const point of points.split(' ')) stars.add(point);
+    }
+    // Detailed outlines need fewer illuminated vertices to stay legible.
+    const dots = link.dataset.dots?.split(' ') ?? stars;
+    for (const point of dots) {
+      const [x, y] = point.split(',');
+      const star = document.createElementNS(svgNS, 'circle');
+      star.setAttribute('cx', x);
+      star.setAttribute('cy', y);
+      star.setAttribute('r', 1.05 + (Number(x) % 4) * .12);
+      sky.append(star);
+    }
+    const label = document.createElement('span');
+    label.textContent = link.textContent;
+    link.replaceChildren(sky, label);
+  }
+
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     if (!allowed.has(link.hash.slice(1))) continue;
     link.addEventListener('click', event => {
@@ -41,7 +75,17 @@
       event.preventDefault();
       if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
       renderSection();
-      if (link.closest('.header-links') ||
+      const fromSky = link.closest('.constellations');
+      if (fromSky) {
+        const panel = document.getElementById(link.hash.slice(1));
+        panel.tabIndex = -1;
+        panel.focus({ preventScroll: true });
+        // Leave the last strip of forest visible above the section navigation.
+        window.scrollBy({
+          top: sectionLayout.getBoundingClientRect().top - 60,
+          behavior: reducedMotion.matches ? 'instant' : 'smooth'
+        });
+      } else if (link.closest('.header-links') ||
           (link.closest('.navigation') && window.scrollY > sectionLayout.offsetTop)) {
         sectionLayout.scrollIntoView({
           behavior: reducedMotion.matches ? 'instant' : 'smooth',
