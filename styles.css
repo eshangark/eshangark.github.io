@@ -434,46 +434,56 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   6%,92%{opacity:1}
 }
 
-/* Golden hour keeps the existing ridge silhouette and sky shortcuts. */
-:root[data-theme="golden"]{
+/* Winter scene */
+:root[data-theme="snow"]{
   color-scheme:light;
-  --paper:#fff2e3;--ink:#402934;--muted:#573943;--quiet:#795446;
-  --line:#6d33452e;--accent:#964c2a;--portrait-border:#fff6e7;
-  --scene-bird:#553649;--scene-river:#ffd590;--scene-window:#ffe29f;
-  --scene-tree:#452f48;--mountain-art:url("assets/mount-charleston-night.webp");
+  --paper:#edf5fa;--ink:#182f49;--muted:#29465e;--quiet:#466379;
+  --line:#30577830;--accent:#245f87;--portrait-border:#faffff;
+  --scene-bird:#496888;--scene-river:#e7fbff;--scene-window:#ffcf84;
+  --scene-tree:#33506b;--mountain-art:url("assets/mount-charleston-night.webp");
 }
-:root[data-theme="golden"] .scene-backdrop{
-  background:linear-gradient(transparent 0%,#fff2e3 2%,transparent 18%,transparent 73%,#fff2e3 96%),
-    radial-gradient(ellipse 44% 38% at 35% 75%,#ffdf92 5%,transparent 78%),
-    linear-gradient(#cfbdce,#f3c3b8 39%,#ffa274 70%,#ffd990);
+[data-theme="snow"] .scene-backdrop{
+  background:linear-gradient(#edf5fa,transparent 23%,transparent 79%,#edf5fa 98%),
+    radial-gradient(ellipse at 34% 68%,#fff5e9,transparent 45%),
+    linear-gradient(#b2cfe7,#98bade 46%,#dfeaf8 76%);
 }
-:root[data-theme="golden"] .scene-backdrop [data-lighting="light"]{opacity:.37;mix-blend-mode:multiply}
-:root[data-theme="golden"] .scene-backdrop::after{
-  content:"";position:absolute;left:35%;bottom:calc(var(--landscape-height) - 45px);
-  width:clamp(52px,7.5vw,98px);aspect-ratio:1;translate:-50% 50%;border-radius:50%;
-  background:linear-gradient(#fffce0,#ffda77);box-shadow:0 0 26px #ffdb75,0 0 85px 36px #ffcb6d99;
+[data-theme="snow"] .scene-backdrop [data-lighting="light"]{opacity:.42;mix-blend-mode:multiply}
+[data-theme="snow"] .scene-orb,[data-theme="snow"] :is(.fly-insect,.fly-glow,.fly-bird){visibility:hidden}
+[data-theme="snow"] .scene-ridges [data-lighting="dark"]{opacity:1}
+[data-theme="snow"] .scene-ridges [data-lighting="dark"]::before{
+  filter:grayscale(1) brightness(2.03) sepia(.28) hue-rotate(162deg) saturate(2);
 }
-:root[data-theme="golden"] .scene-orb{visibility:hidden}
-:root[data-theme="golden"] .scene-ridges [data-lighting="dark"]{opacity:1;filter:grayscale(1) sepia(.65) hue-rotate(222deg) saturate(2.1) brightness(1.08)}
-:root[data-theme="golden"] .footer-landscape::before{filter:grayscale(1) sepia(.65) hue-rotate(222deg) saturate(2.1) brightness(1.08)}
-:root[data-theme="golden"] :is(.fly-insect,.fly-glow){opacity:0}
-:root[data-theme="golden"] .fly-bird{opacity:.9}
-:root[data-theme="golden"] .scene-cloud{filter:sepia(1) brightness(1.6)}
-:root[data-theme="golden"] .constellations a{color:#663e50}
-:root[data-theme="golden"] .constellations svg{filter:drop-shadow(0 0 2px #fff4c0)}
-:root[data-theme="golden"] .constellations span{text-shadow:0 0 5px #ffedc8}
-:root[data-theme="golden"] .constellations a[aria-current]{color:#8c381a}
-:root[data-theme="golden"] .constellations a:is(:hover,:focus-visible){color:#512031}
-:root[data-theme="golden"] .scene-choice[aria-pressed="true"]{color:#ad4824}
+[data-theme="snow"] .scene-ridges [data-lighting="dark"]::after,
+[data-theme="snow"] .footer-landscape::before{
+  filter:grayscale(1) brightness(1.57) sepia(.44) hue-rotate(162deg) saturate(1.8);
+}
+.crystal,[data-theme="snow"] .constellations circle{display:none}
+[data-theme="snow"] .crystal{display:block;fill:none;stroke:currentColor;stroke-width:.85;stroke-linecap:round}
+[data-theme="snow"] .constellations a{color:#28557a;--line-alpha:.52}
+[data-theme="snow"] .constellations a svg{filter:drop-shadow(0 0 2px white)}
+[data-theme="snow"] .constellations span{text-shadow:0 0 5px white}
+[data-theme="snow"] .constellations a[aria-current],
+[data-theme="snow"] .scene-choice[aria-pressed="true"]{color:#006893}
+[data-theme="snow"] .constellations a:is(:hover,:focus-visible){color:#102f56}
+[data-theme="snow"] .portrait{z-index:1}
+[data-theme="snow"] .hero-scene::before,[data-theme="snow"] .hero-scene::after{
+  content:"";position:absolute;pointer-events:none;inset:0 auto 0 50%;translate:-50%;
+  width:var(--scene-width,100%);background:url("assets/snowfall.svg") repeat;
+  mask-image:linear-gradient(transparent,#000 21%,#000 87%,transparent);
+  opacity:.85;
+}
+[data-theme="snow"] .hero-scene::before{background-size:222px 222px;opacity:.62;z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+  [data-theme="snow"] .hero-scene::after{animation:drift 17s linear infinite}
+  [data-theme="snow"] .hero-scene::before{animation:flurry 21s linear infinite}
+}
+@keyframes drift{50%{background-position:32px 180px}100%{background-position:0 360px}}
+@keyframes flurry{50%{background-position:-17px 111px}100%{background-position:0 222px}}
 @media(min-width:521px) and (max-width:850px){
   .header{grid-template-columns:auto 1fr auto;gap:8px}
   .header-links{gap:14px}
   .scene-choice{width:40px}
 }
-@media(max-width:520px){
-  :root[data-theme="golden"] .scene-backdrop::after{left:48%;bottom:calc(var(--landscape-height) - 8px)}
-}
-
 .trail-light{
   position:absolute;z-index:2;left:calc(69% + var(--forest-offset,0px));
   bottom:calc(var(--landscape-height) * .33);translate:-75% 50%;

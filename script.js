@@ -90,6 +90,11 @@
       star.style.animationDelay = '-' + Math.random() * 6 + 's';
       star.style.animationDuration = 3.5 + Math.random() * 3 + 's';
       sky.append(star);
+      const crystal = document.createElementNS(svgNS, 'path');
+      crystal.setAttribute('class', 'crystal');
+      crystal.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      crystal.setAttribute('d', 'M0-2.4V2.4M-2.08-1.2L2.08 1.2M-2.08 1.2L2.08-1.2');
+      sky.append(crystal);
     }
     // A faint vapor trail stays visible as the plane redraws the outline.
     const vapor = document.createElementNS(svgNS, 'g');
@@ -184,22 +189,23 @@
   const themeChoices = [...themeSwitch.querySelectorAll('[data-theme-choice]')];
   let preference = 'system';
   try {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (['system', 'dark', 'light', 'golden'].includes(saved)) preference = saved;
+    const stored = localStorage.getItem('portfolio-theme');
+      const saved = stored === 'golden' ? 'snow' : stored;
+    if (['system', 'dark', 'light', 'snow'].includes(saved)) preference = saved;
   } catch {}
 
   function setTheme(value) {
-    preference = ['system', 'dark', 'light', 'golden'].includes(value) ? value : 'system';
+    preference = ['system', 'dark', 'light', 'snow'].includes(value) ? value : 'system';
     const theme = preference === 'system' ? 'dark' : preference;
     document.documentElement.dataset.themePreference = preference;
     document.documentElement.dataset.theme = theme;
     scene.querySelector('.constellations').setAttribute('aria-label',
-      theme === 'light' ? 'Skywriting shortcuts' : theme === 'golden' ? 'Sunset shortcuts' : 'Night sky shortcuts');
+      theme === 'light' ? 'Skywriting shortcuts' : theme === 'snow' ? 'Snowflake shortcuts' : 'Night sky shortcuts');
     for (const button of themeChoices) {
       const choice = button.dataset.themeChoice;
       button.setAttribute('aria-pressed', String(preference === choice));
     }
-    document.querySelector('meta[name="theme-color"]').content = ({light:'#f2f5ed',golden:'#fff2e3',dark:'#151d25'})[theme];
+    document.querySelector('meta[name="theme-color"]').content = ({light:'#f2f5ed',snow:'#edf5fa',dark:'#151d25'})[theme];
   }
   setTheme(preference);
   themeSwitch.hidden = false;
