@@ -61,10 +61,8 @@ dialog::backdrop{background:#150e0cc9}
 dialog a{display:inline-block;margin-top:10px}
 @media(prefers-reduced-motion:no-preference){
  #journal:not([hidden]),#front:not([hidden]){animation:turn .45s ease-out}
- .new svg{animation:ink .65s both}
 }
 @keyframes turn{from{opacity:.5;transform:perspective(1400px) rotateY(-12deg)}}
-@keyframes ink{0%,30%{opacity:0;scale:1.7}70%{scale:.9}100%{scale:1}}
 @media(max-width:740px){
  #journal{padding:24px;background:#fbefd2}
  #collection{display:block}
@@ -84,3 +82,49 @@ dialog a{display:inline-block;margin-top:10px}
 }
 .badge [role=tooltip]::after{content:'';position:absolute;top:100%;left:18px;border:7px solid transparent;border-top-color:#23483e}
 .badge:not(.dismissed) .stamp:is(:hover,:focus-visible) ~ [role=tooltip]{visibility:visible}
+
+@media(prefers-reduced-motion:no-preference){
+ .fresh{position:relative;opacity:0}
+ .fresh.pressed{animation:press-seal .72s ease-out var(--delay) both}
+ .fresh.pressed::after{content:'';position:absolute;inset:3%;border-radius:50%;border:2px solid #815026;pointer-events:none;animation:ink-ring .42s ease-out calc(var(--delay) + .24s) both}
+}
+@keyframes press-seal{
+ 0%{opacity:0;transform:translateY(-10px) scale(1.55) rotate(-12deg)}
+ 25%{opacity:.75;transform:translateY(-3px) scale(1.25) rotate(-4deg)}
+ 36%{opacity:1;transform:scale(.91);filter:contrast(1.6) blur(.45px)}
+ 53%{transform:scale(1.04);filter:contrast(1.3)}
+ 100%{opacity:1;transform:none;filter:none}
+}
+@keyframes ink-ring{
+ from{opacity:.45;transform:scale(.9)}
+ to{opacity:0;transform:scale(1.36)}
+}
+#finale{position:relative;isolation:isolate;overflow:hidden;padding:25px 28px;margin:18px 0 4px;display:flex;align-items:end;justify-content:space-between;gap:18px;background:#102435;color:#fff5dc}
+#finale canvas,#finale:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#finale:after{content:'';background:linear-gradient(95deg,#061322de,transparent 78%),linear-gradient(transparent 45%,#071521b0)}
+#finale small{color:#f9dca4}
+#finale h2{font:italic clamp(26px,3vw,39px) Georgia;text-transform:none;letter-spacing:-.04em;color:inherit;margin:8px 0 15px}
+#finale button,#movie button{font:15px Georgia;color:#fff5db;background:#1024379c;padding:9px 13px;border:1px solid #f6e4bb80;border-radius:22px}
+#finale #play,#finale button:hover,#movie button:hover{background:#fff1d0;color:#132a35}
+.extras{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#lights[aria-pressed=true]:before{content:'✧ ';color:#69ebc1}
+#movie{width:min(1100px,96vw);padding:0;overflow:hidden;background:#0a1727;color:#fff4d6}
+#movie canvas{height:min(80dvh,56vw);min-height:min(400px,75dvh)}
+#movie button,#dismiss{position:absolute;top:14px;right:14px}
+#thanks{position:absolute;inset:0;display:grid;align-content:center;background:#05172b66;font:italic clamp(22px,3.3vw,44px)/1.45 Georgia;text-shadow:0 2px 12px #000;animation:reveal 1.4s both}
+#thanks em{color:#ffe1a9;margin-top:12px;font-size:.85em}
+@keyframes reveal{from{opacity:0}}
+#prints{width:min(930px,94vw);padding:36px 4vw;color:#253f38}
+#dismiss{background:none;color:inherit;font-size:26px;padding:0 6px}
+#sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#sheets h2{font:19px Georgia;text-transform:none;letter-spacing:0;color:#26423a;margin:13px 0 8px}
+#sheets button{background:none;color:#8c4020;text-decoration:underline;text-underline-offset:4px;padding:7px;font-size:15px}
+#sheets canvas{box-shadow:0 3px 9px #31221a30}
+@media(max-width:740px){
+ #finale{align-items:start;flex-direction:column;padding:20px 16px}
+ .extras{justify-content:start}
+ #finale button{font-size:14px;padding:8px 10px}
+ #sheets{grid-template-columns:1fr}
+ #prints h1{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){#thanks{animation:none}}

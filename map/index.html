@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Explorer’s Map · Eshan Garkhedkar</title>
-<link rel="stylesheet" href="map.css?v=4">
+<link rel="stylesheet" href="map.css?v=6">
 <script src="/summit/postcard.js" defer></script>
 <script src="map.js?v=2" defer></script>
-<script src="journal.js?v=3" defer></script>
+<script src="journal.js?v=5" defer></script>
+<script defer src="/aurora.js"></script>
+<script defer src="finale.js"></script>
 </head>
 <body>
 <header><a href="/" aria-label="Home">eg.</a><a href="/campsite/">← Back to camp</a></header>
@@ -32,6 +34,14 @@
 <h1>Explorer’s <em>Journal</em></h1></div>
 <a href="#front">← Back to map</a></div>
 <div id="summary"><output></output><meter max="20"></meter></div>
+<section id="finale" hidden>
+<canvas aria-hidden="true"></canvas>
+<div><small>20 / 20 &nbsp; · &nbsp; Trail complete</small>
+<h2>One last adventure</h2>
+<button id="play">▶ &nbsp; Watch ending · 15s</button></div>
+<div class="extras"><button id="lights" aria-pressed="false">Northern Lights</button>
+<button id="gallery">Wallpapers ↗</button></div>
+</section>
 <div id="collection"></div>
 <footer><div><small>Full Circle &nbsp; / &nbsp; Postcard</small><p id="status"></p></div>
 <button id="reward" disabled>View postcard ↗</button></footer>
@@ -41,4 +51,15 @@
 <canvas id="rewardArt" width="1800" height="1200"></canvas>
 <a download="full-circle.pdf">Save postcard · PDF ↓</a>
 <a download="full-circle.png">PNG ↓</a></dialog>
+<dialog id="movie" aria-label="One last adventure">
+<canvas aria-hidden="true"></canvas>
+<div id="thanks" hidden>Every trail leads somewhere.<br>Thanks for exploring mine.<br><em>— Eshan</em></div>
+<button id="skip">Skip ↗</button>
+</dialog>
+<dialog id="prints" aria-labelledby="print-title">
+<button aria-label="Close wallpapers" id="dismiss">×</button>
+<small>Trail complete &nbsp; / &nbsp; 03</small>
+<h1 id="print-title">Mountain <em>wallpapers</em></h1>
+<div id="sheets"></div><p role="status">Desktop 3840 × 2160 &nbsp; · &nbsp; Mobile 1440 × 3200</p>
+</dialog>
 </body></html>

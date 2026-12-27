@@ -39,13 +39,46 @@ function seal(id){
  return '<svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><circle cx="28" cy="28" r="26" stroke-width="2"/><circle cx="28" cy="28" r="22" stroke-dasharray="1 3"/><path stroke-width="2.1" transform="translate(8 8)" d="'+icons[id]+'"/></svg>'
 }
 const dates=new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric'});
+function save(key,value){
+ try{localStorage.setItem(key,value)}catch{}
+}
+function lights(enabled){
+ const button=$('#lights');
+ button.setAttribute('aria-pressed',String(enabled));
+ button.textContent='Northern Lights · '+(enabled?'On':'Off');
+}
+$('#lights').onclick=()=>{
+ const enabled=$('#lights').getAttribute('aria-pressed')!=='true';
+ save('trail-aurora',enabled?'on':'off');
+ lights(enabled);
+};
+const press=new IntersectionObserver(entries=>{
+ let order=0;
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting || !target.isConnected)continue;
+  press.unobserve(target);
+  target.style.setProperty('--delay',order++*110+'ms');
+  target.classList.add('pressed');
+  save(target.dataset.seen,'1');
+ }
+},{threshold:.5});
+function queue(stamp,key){
+ if(read(key))return;
+ stamp.dataset.seen=key;
+ stamp.classList.add('fresh');
+ press.observe(stamp);
+}
 function update(){
+ press.disconnect();
  const opened=location.hash==='#journal';
  $('#front').hidden=opened;$('#journal').hidden=!opened;
  let stopsSeen=0;
  for(const {row,id} of rows){
   const seen=read('trail-visited-'+id);
-  row.querySelector('i').innerHTML=seen?seal(id):'';
+  const mark=row.querySelector('i');
+  mark.classList.remove('fresh','pressed');
+  mark.innerHTML=seen?seal(id):'';
+  if(seen&&!opened)queue(mark,'journal-seen-stop-'+id);
   if(seen)stopsSeen++
  }
  const complete=stopsSeen===8;
@@ -58,10 +91,9 @@ function update(){
   for(const [id,title,instruction,icon=id] of list){
    const date=read('journal-'+id);
    const done=date||legacy[id];
-   const fresh=opened&&done&&!read('journal-seen-'+id);
    if(done)earned++;
    const item=document.createElement('div');
-   item.className='badge'+(done?' earned':'')+(fresh?' new':'');
+   item.className='badge'+(done?' earned':'');
    const stamp=document.createElement('button');
    stamp.className='stamp';
    stamp.innerHTML=seal(icon);
@@ -78,9 +110,14 @@ function update(){
    stamp.onkeydown=e=>{if(e.key==='Escape')item.classList.add('dismissed')};
    stamp.onclick=()=>item.classList.remove('dismissed');
    part.append(item);
-   if(fresh)try{localStorage.setItem('journal-seen-'+id,'1')}catch{}
+   if(opened&&done)queue(stamp,'journal-seen-'+id);
   }
   $('#collection').append(part)
+ }
+ $('#finale').hidden=earned!==20;
+ if(earned===20){
+  if(!read('trail-aurora'))save('trail-aurora','on');
+  lights(read('trail-aurora')!=='off');
  }
  $('#summary output').textContent=earned+' of 20 earned';
  $('#summary meter').value=earned;
@@ -89,7 +126,7 @@ function update(){
 }
 window.addEventListener('hashchange',update);
 window.addEventListener('pageshow',e=>{if(e.persisted)update()});
-window.addEventListener('storage',e=>{if(!e.key?.startsWith('journal-seen-'))update()});
+window.addEventListener('storage',e=>{if(e.key==='trail-aurora')lights(e.newValue==='on');else if(!e.key?.startsWith('journal-seen-'))update()});
 update();
 })();
 
