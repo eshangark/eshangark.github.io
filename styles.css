@@ -501,3 +501,17 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   .tiny-fire{animation:tiny-flicker .43s ease-in-out infinite alternate}
   .wisp{stroke-dasharray:8 6;animation:smoke 2s linear infinite}
 }
+
+/* Hidden summit entrance follows the ridge's parallax. */
+.peak-link{
+  position:absolute;z-index:2;width:44px;height:44px;
+  left:calc(50% + var(--scene-width,100vw) * .016 + var(--forest-offset,0px) * .27);
+  bottom:calc(var(--landscape-height) * .97 - 12px);translate:-50%;
+}
+.peak-link svg{opacity:.22;transform-origin:50% 73%;scale:.55;transition:opacity .25s,scale .3s}
+.peak-link:is(:hover,:focus-visible) svg{opacity:1;scale:1;filter:drop-shadow(0 0 4px #ffdb97)}
+@media(hover:none){.peak-link svg{opacity:.76;scale:.85}}
+@media(prefers-reduced-motion:no-preference){
+  .peak-link:is(:hover,:focus-visible) .pennant{transform-origin:22px 10px;animation:wave-peak .85s infinite alternate ease-in-out}
+}
+@keyframes wave-peak{to{transform:skewY(-12deg) scaleX(.86)}}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Above the Clouds · Eshan Garkhedkar</title>
+<link rel="stylesheet" href="summit.css">
+<script src="summit.js?v=2" defer></script>
+</head>
+<body>
+<main>
+<canvas id="view" aria-label="A mountaintop overlooking a forested valley"></canvas>
+<header><a class="logo" href="/" aria-label="Home">eg.</a><a href="/">← Back to the trail</a></header>
+<section><small>Hidden summit</small><h1>Above the <em>Clouds</em></h1><p>You’ve come a long way. Enjoy the view.</p></section>
+<div id="objects">
+<button id="flag" aria-label="Change flag"></button>
+<button id="scope" aria-label="Look through telescope"></button>
+<button id="hiker" aria-label="Take a photo with the hiker"></button>
+<button id="camera" aria-label="Make a postcard"></button>
+<button id="compass" aria-label="Turn the panorama"></button>
+<a id="camp" href="/campsite/" aria-label="Visit the campsite"></a>
+</div>
+<output id="bearing" aria-live="polite"></output>
+<div id="lens" hidden>
+<button id="exit">← Summit</button>
+<div class="controls"><button id="minus" aria-label="Zoom out">−</button><output id="zoom"></output><button id="plus" aria-label="Zoom in">+</button></div>
+<p>Drag to explore · Scroll to zoom</p>
+</div>
+</main>
+<dialog><button id="close" aria-label="Close">×</button>
+<div id="print"><canvas id="card" width="1800" height="1200"></canvas><a id="save" download="above-the-clouds.png">Save postcard ↓</a></div>
+</dialog>
+</body></html>
