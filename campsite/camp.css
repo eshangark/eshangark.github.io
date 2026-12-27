@@ -39,3 +39,12 @@ iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
 #stick.lifted{transform:rotate(18deg) scale(1.08)}
 #roast:not([open]) #mallow{transition:none}
 @media(prefers-reduced-motion:reduce){#stick{transition:none}}
+.folded{position:absolute;left:19%;top:79%;width:15%;rotate:-13deg;filter:drop-shadow(2px 5px 3px #130f15aa);transition:transform .25s}
+.folded:is(:hover,:focus-visible){transform:translateY(-5px) rotate(5deg)}
+.zoom .folded{visibility:hidden}
+#souvenir[open]{display:block;text-align:center;width:min(92vw,680px);height:fit-content;max-height:95dvh;overflow:auto;background:#fcf1dd;color:#283345;border-radius:14px;padding:42px 24px 26px}
+#souvenir::backdrop{background:#071122ad;backdrop-filter:blur(5px)}
+#souvenir button{inset:0 0 auto auto;translate:none;background:transparent;color:inherit;border:0;font:24px Arial;padding:8px 16px}
+#souvenir canvas{display:block;width:100%;margin-bottom:18px}
+#souvenir a{display:inline-block;padding:12px}
+#souvenir a:first-of-type{background:#24384b;color:#fff;padding:12px 20px;border-radius:30px}

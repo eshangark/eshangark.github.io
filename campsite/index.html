@@ -59,7 +59,8 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 }
 @media(max-width:600px){.scene:before{inset-inline:-45%}header{padding-top:15px}p{font-size:15px}.moon{left:79%}.art{width:690px}h1{max-width:10ch}}
 </style>
-<link rel="stylesheet" href="camp.css">
+<link rel="stylesheet" href="camp.css?v=3">
+<script defer src="/map/visits.js" data-place="campsite"></script>
 </head>
 <body>
 <main>
@@ -128,6 +129,12 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <path stroke="#502d22" stroke-width="8" stroke-linecap="round" d="M-21 4L19-2M-17-3L22 6"/>
 <path stroke="#ef8441" stroke-width="2" d="M-18-6L21 3"/>
 </g></g>
+<g id="camp-camera" role="button" tabindex="0" aria-label="Make a campsite postcard" transform="translate(692 300) rotate(6)">
+<rect x="-30" y="-35" width="60" height="55" fill="transparent"/>
+<path d="M-23 3V-21H-9L-6-27H8L12-21H23V3Z" fill="#d3a473" stroke="#152331" stroke-width="3"/>
+<path d="M-23-14H23V0H-23Z" fill="#162536"/>
+<circle cy="-8" r="12" fill="#dfbf8e"/><circle cy="-8" r="9" fill="#152738"/><circle cx="2" cy="-10" r="4" fill="#80abc2"/>
+</g>
 <g id="fire" role="button" tabindex="0" aria-label="Roast a marshmallow"><rect x="480" y="241" width="60" height="77" fill="transparent"/></g>
 </svg>
 <button type="button">Add a log to the fire</button>
@@ -233,6 +240,16 @@ button.onclick=()=>{
 </g>
 </svg>
 
+<a class="folded" href="/map/" aria-label="Unfold explorer’s map">
+<svg viewBox="0 0 150 90" aria-hidden="true">
+<path d="M2 16L50 4 100 15 147 2V73L100 87 50 76 2 88Z" fill="#fbe3b1" stroke="#7d492e" stroke-width="2"/>
+<path d="M50 4L100 15V87L50 76Z" fill="#dabb88"/>
+<path d="M4 64Q32 61 49 38T101 52T145 29" stroke="#699b9a" stroke-width="6" fill="none"/>
+<path d="M20 71Q64 65 56 48T114 27" fill="none" stroke="#ad502b" stroke-width="3" stroke-dasharray="4 3"/>
+<path d="M12 42L25 20 36 40 42 31 51 47M75 62L87 44 100 68" fill="#587057"/>
+<circle cx="114" cy="27" r="6" fill="#aa4525"/>
+<path d="M116 61l7-21 8 17-8-3Z" fill="#3a4e48"/>
+</svg></a>
 <button class="computer" aria-label="Open laptop"></button>
 <div class="screen"><iframe title="Portfolio on the laptop" tabindex="-1"></iframe></div>
 <svg class="deck" viewBox="313 585 374 49" aria-hidden="true"><use href="#keyboard"/></svg>
@@ -277,5 +294,13 @@ button.onclick=()=>{
 </button>
 </dialog>
 <script src="camp.js?v=2"></script>
+<dialog id="souvenir" aria-label="Campsite postcard">
+<button aria-label="Close postcard">×</button>
+<canvas width="1800" height="1200"></canvas>
+<a download="off-the-beaten-path.pdf">Save postcard · PDF ↓</a>
+<a download="off-the-beaten-path.png">PNG ↓</a>
+</dialog>
+<script src="/summit/postcard.js"></script>
+<script src="souvenir.js"></script>
 </body>
 </html>
