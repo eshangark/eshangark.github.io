@@ -12,11 +12,9 @@ for(const control of document.querySelectorAll('[role=button]')){
 }
 function fitLaptop(){
   const screen = $('.screen');
-  const width = screen.clientWidth < screen.clientHeight ? 390 : 1280;
-  const scale = screen.clientWidth / width;
-  frame.style.width = width+'px';
-  frame.style.height = Math.ceil(screen.clientHeight/scale)+'px';
-  frame.style.transform = 'scale('+scale+')';
+  // The embedded site always uses the same 1280 × 800 laptop viewport.
+  const scale = parseFloat(getComputedStyle(screen).width) / 1280;
+  if (scale) frame.style.transform = 'scale('+scale+')';
 }
 new ResizeObserver(fitLaptop).observe($('.screen'));
 $('#tent').onclick = () => {

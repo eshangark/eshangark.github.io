@@ -1,4 +1,10 @@
 (() => {
+  // A repeated ancestor URL can block the next campsite in a nested laptop.
+  if (window !== window.top && new URLSearchParams(location.search).has('laptop')) {
+    let depth = 0;
+    for (let frame = window; frame !== window.top; frame = frame.parent) depth++;
+    document.querySelector('.trail-light').href = '/campsite/?level=' + depth;
+  }
   const navigation = document.querySelector('.navigation');
   const links = [...navigation.querySelectorAll('a')];
   const skyLinks = [...document.querySelectorAll('.constellations a')];

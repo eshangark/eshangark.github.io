@@ -489,7 +489,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   bottom:calc(var(--landscape-height) * .33);translate:-75% 50%;
   width:52px;height:44px;border-radius:50%;
 }
-.opening .trail-light{visibility:hidden}
+.opening .peak-link,.opening .trail-light{visibility:hidden}
 .trail-light svg{display:block;width:100%;overflow:visible}
 .tiny-tent{opacity:0;transform:translate(8px,4px) scale(.7);transition:opacity .32s,transform .36s}
 .trail-light:is(:hover,:focus-visible,:active) .tiny-tent{opacity:1;transform:none}
@@ -515,3 +515,8 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   .peak-link:is(:hover,:focus-visible) .pennant{transform-origin:22px 10px;animation:wave-peak .85s infinite alternate ease-in-out}
 }
 @keyframes wave-peak{to{transform:skewY(-12deg) scaleX(.86)}}
+
+/* Snow collects after the introduction without moving the type or portrait. */
+.powder-cap{position:absolute;top:0;left:0;pointer-events:none;display:none;filter:drop-shadow(0 1px 1px #46799d80)}
+.portrait .powder-cap{top:-16px}
+[data-theme="snow"]:not(.opening) .powder-cap{display:block}
