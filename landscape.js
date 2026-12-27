@@ -49,7 +49,7 @@
   const startedAt = performance.now();
 
   function readColors() {
-    isDay = root.dataset.theme === 'light';
+    isDay = root.dataset.theme !== 'dark';
     const style = getComputedStyle(root);
     const token = name => style.getPropertyValue(name).trim();
     colors = { tree: token('--scene-tree'), river: token('--scene-river') };

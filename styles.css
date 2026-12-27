@@ -433,3 +433,61 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   0%,100%{opacity:0}
   6%,92%{opacity:1}
 }
+
+/* Golden hour keeps the existing ridge silhouette and sky shortcuts. */
+:root[data-theme="golden"]{
+  color-scheme:light;
+  --paper:#fff2e3;--ink:#402934;--muted:#573943;--quiet:#795446;
+  --line:#6d33452e;--accent:#964c2a;--portrait-border:#fff6e7;
+  --scene-bird:#553649;--scene-river:#ffd590;--scene-window:#ffe29f;
+  --scene-tree:#452f48;--mountain-art:url("assets/mount-charleston-night.webp");
+}
+:root[data-theme="golden"] .scene-backdrop{
+  background:linear-gradient(transparent 0%,#fff2e3 2%,transparent 18%,transparent 73%,#fff2e3 96%),
+    radial-gradient(ellipse 44% 38% at 35% 75%,#ffdf92 5%,transparent 78%),
+    linear-gradient(#cfbdce,#f3c3b8 39%,#ffa274 70%,#ffd990);
+}
+:root[data-theme="golden"] .scene-backdrop [data-lighting="light"]{opacity:.37;mix-blend-mode:multiply}
+:root[data-theme="golden"] .scene-backdrop::after{
+  content:"";position:absolute;left:35%;bottom:calc(var(--landscape-height) - 45px);
+  width:clamp(52px,7.5vw,98px);aspect-ratio:1;translate:-50% 50%;border-radius:50%;
+  background:linear-gradient(#fffce0,#ffda77);box-shadow:0 0 26px #ffdb75,0 0 85px 36px #ffcb6d99;
+}
+:root[data-theme="golden"] .scene-orb{visibility:hidden}
+:root[data-theme="golden"] .scene-ridges [data-lighting="dark"]{opacity:1;filter:grayscale(1) sepia(.65) hue-rotate(222deg) saturate(2.1) brightness(1.08)}
+:root[data-theme="golden"] .footer-landscape::before{filter:grayscale(1) sepia(.65) hue-rotate(222deg) saturate(2.1) brightness(1.08)}
+:root[data-theme="golden"] :is(.fly-insect,.fly-glow){opacity:0}
+:root[data-theme="golden"] .fly-bird{opacity:.9}
+:root[data-theme="golden"] .scene-cloud{filter:sepia(1) brightness(1.6)}
+:root[data-theme="golden"] .constellations a{color:#663e50}
+:root[data-theme="golden"] .constellations svg{filter:drop-shadow(0 0 2px #fff4c0)}
+:root[data-theme="golden"] .constellations span{text-shadow:0 0 5px #ffedc8}
+:root[data-theme="golden"] .constellations a[aria-current]{color:#8c381a}
+:root[data-theme="golden"] .constellations a:is(:hover,:focus-visible){color:#512031}
+:root[data-theme="golden"] .scene-choice[aria-pressed="true"]{color:#ad4824}
+@media(min-width:521px) and (max-width:850px){
+  .header{grid-template-columns:auto 1fr auto;gap:8px}
+  .header-links{gap:14px}
+  .scene-choice{width:40px}
+}
+@media(max-width:520px){
+  :root[data-theme="golden"] .scene-backdrop::after{left:48%;bottom:calc(var(--landscape-height) - 8px)}
+}
+
+.trail-light{
+  position:absolute;z-index:2;left:calc(69% + var(--forest-offset,0px));
+  bottom:calc(var(--landscape-height) * .33);translate:-75% 50%;
+  width:52px;height:44px;border-radius:50%;
+}
+.opening .trail-light{visibility:hidden}
+.trail-light svg{display:block;width:100%;overflow:visible}
+.tiny-tent{opacity:0;transform:translate(8px,4px) scale(.7);transition:opacity .32s,transform .36s}
+.trail-light:is(:hover,:focus-visible,:active) .tiny-tent{opacity:1;transform:none}
+.tiny-fire{transform-origin:39px 29px;scale:.6;filter:drop-shadow(0 0 5px #ffb933) drop-shadow(0 0 2px #ff8529);transition:scale .25s}
+.trail-light:is(:hover,:focus-visible,:active) .tiny-fire{scale:1}
+@keyframes tiny-flicker{to{transform:scale(.89,1.24) skewX(-5deg)}}
+@keyframes smoke{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:no-preference){
+  .tiny-fire{animation:tiny-flicker .43s ease-in-out infinite alternate}
+  .wisp{stroke-dasharray:8 6;animation:smoke 2s linear infinite}
+}

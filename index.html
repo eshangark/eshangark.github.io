@@ -11,13 +11,13 @@
     let themePreference = 'system';
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      if (['system', 'dark', 'light'].includes(saved)) themePreference = saved;
+      if (['system', 'dark', 'light', 'golden'].includes(saved)) themePreference = saved;
     } catch {}
     document.documentElement.dataset.themePreference = themePreference;
     document.documentElement.dataset.theme = themePreference === 'system'
       ? 'dark'
       : themePreference;
-    document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'light' ? '#f2f5ed' : '#151d25';
+    document.querySelector('meta[name="theme-color"]').content = ({light:'#f2f5ed',golden:'#fff2e3',dark:'#151d25'})[document.documentElement.dataset.theme];
     const night = document.documentElement.dataset.theme === 'dark';
     for (const href of night
       ? ['assets/night-pencil-sky.png', 'assets/mount-charleston-night.svg']
@@ -33,10 +33,10 @@
       window.openingFallback = setTimeout(() => document.documentElement.classList.remove('opening'), 4000);
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=49">
-  <script src="script.js?v=28" defer></script>
+  <link rel="stylesheet" href="styles.css?v=51">
+  <script src="script.js?v=29" defer></script>
   <script src="opening.js?v=12" defer></script>
-  <script src="landscape.js?v=18" defer></script>
+  <script src="landscape.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -52,6 +52,9 @@
         <div class="theme-switch" role="group" aria-label="Scene" hidden>
           <button class="scene-choice" type="button" data-theme-choice="light" aria-label="Day scene" aria-pressed="false" title="Day">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+          </button>
+          <button class="scene-choice" type="button" data-theme-choice="golden" aria-label="Golden hour" aria-pressed="false" title="Golden hour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2M2 12h1M21 12h1"/></svg>
           </button>
           <button class="scene-choice" type="button" data-theme-choice="dark" aria-label="Night scene" aria-pressed="false" title="Night">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13a8 8 0 0 1-9-9 8 8 0 1 0 9 9Z"/></svg>
@@ -107,6 +110,18 @@
         <span class="scene-art" data-lighting="light"></span>
       </div>
       <div class="scene-motion" aria-hidden="true"></div>
+      <a class="trail-light" href="/campsite/" aria-label="Explore the hidden campsite">
+        <svg viewBox="0 0 52 44" aria-hidden="true">
+          <g class="tiny-tent" stroke="#443330" stroke-linejoin="round">
+            <path fill="#dc8544" d="M3 29L13 13 24 16 31 29Z"/>
+            <path fill="#ffdd82" d="M3 29L13 13 22 29Z"/>
+            <path fill="#583928" d="M9 29L13 19 17 29Z"/>
+            <path d="M34 30l10-2m-9 0 9 3"/>
+            <path class="wisp" d="M39 19Q35 15 39 11T39 3" fill="none" stroke="#eee4d4" stroke-width="1.5"/>
+          </g>
+          <g class="tiny-fire"><path fill="#ff8b2d" d="M36 28Q33 25 39 18Q39 22 42 23L43 21Q46 31 36 28"/><circle cx="39" cy="26" r="2.7" fill="#fff8b1"/></g>
+        </svg>
+      </a>
       </div>
       <div class="section-layout">
         <nav class="navigation" aria-label="Portfolio sections">
