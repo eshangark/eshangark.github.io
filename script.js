@@ -91,6 +91,32 @@
       star.style.animationDuration = 3.5 + Math.random() * 3 + 's';
       sky.append(star);
     }
+    // A faint vapor trail stays visible as the plane redraws the outline.
+    const vapor = document.createElementNS(svgNS, 'g');
+    vapor.classList.add('vapor');
+    for (const line of sky.querySelectorAll('polyline')) {
+      const trail = document.createElementNS(svgNS, 'path');
+      trail.setAttribute('d', 'M' + line.getAttribute('points'));
+      vapor.append(trail);
+    }
+    sky.prepend(vapor);
+    const plane = document.createElementNS(svgNS, 'path');
+    plane.classList.add('skywriter');
+    plane.setAttribute('d', 'M6 0Q5 -1 1 -1L-1 -5H-2L-1.5 -1L-4 -.6L-5 -2H-6L-5 0L-6 2H-5L-4 .6L-1.5 1L-2 5H-1L1 1Q5 1 6 0');
+    const flight = document.createElementNS(svgNS, 'animateMotion');
+    flight.setAttribute('path', vapor.firstChild.getAttribute('d'));
+    flight.setAttribute('rotate', 'auto');
+    flight.setAttribute('dur', '1.15s');
+    flight.setAttribute('begin', 'indefinite');
+    plane.append(flight);
+    sky.append(plane);
+    function fly() {
+      if (document.documentElement.dataset.theme === 'light' && !reducedMotion.matches) {
+        flight.beginElement();
+      }
+    }
+    link.addEventListener('pointerenter', fly);
+    link.addEventListener('focus', () => { if (!link.matches(':hover')) fly(); });
     const label = document.createElement('span');
     label.textContent = link.textContent;
     link.replaceChildren(sky, label);
@@ -167,6 +193,8 @@
     const theme = preference === 'system' ? 'dark' : preference;
     document.documentElement.dataset.themePreference = preference;
     document.documentElement.dataset.theme = theme;
+    scene.querySelector('.constellations').setAttribute('aria-label',
+      theme === 'light' ? 'Skywriting shortcuts' : 'Night sky shortcuts');
     for (const button of themeChoices) {
       const choice = button.dataset.themeChoice;
       button.setAttribute('aria-pressed', String(preference === choice));

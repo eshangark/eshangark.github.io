@@ -331,7 +331,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   --size:clamp(70px,7.2vw,94px);
   transition:opacity var(--scene-fade);pointer-events:none;
 }
-:root[data-theme="light"] .constellations{display:none}
+.vapor,.skywriter{display:none}
 .opening .constellations{opacity:0;visibility:hidden}
 .constellations a{
   position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;
@@ -410,4 +410,26 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 #projects-title .project-count{
   display:inline-block;margin-left:16px;color:var(--accent);
   font:14px/1.5 Arial,sans-serif;letter-spacing:0;vertical-align:middle;
+}
+
+/* Daytime skywriting follows the same pencil paths as the stars. */
+:root[data-theme="light"] .constellations{
+  & circle{display:none}
+  & a{color:#304941}
+  & span{text-shadow:0 0 5px #f2f5ed,0 0 8px #f2f5ed}
+  & a svg{filter:drop-shadow(0 1px 1px #365e74cf);opacity:.95}
+  & .vapor{display:inline;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:blur(1.25px);opacity:.72}
+  & polyline{stroke:#fff;stroke-width:1.65;opacity:.95;filter:blur(.22px);transition:filter .5s,opacity .5s}
+  & a[aria-current] svg{filter:drop-shadow(0 1px 1px #537a8d) drop-shadow(0 0 3px #fff6c5)}
+  & a:is(:hover,:focus-visible,:active) polyline{filter:none;opacity:1;stroke-width:2.1;animation-duration:1.15s;animation-timing-function:linear}
+  @media(prefers-reduced-motion:no-preference){
+    & a:is(:hover,:focus-visible) .skywriter{
+      display:inline;fill:#365661;stroke:#f6faf6;stroke-width:.38;
+      animation:fly-past 1.15s linear both;
+    }
+  }
+}
+@keyframes fly-past{
+  0%,100%{opacity:0}
+  6%,92%{opacity:1}
 }
