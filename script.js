@@ -96,32 +96,6 @@
       crystal.setAttribute('d', 'M0-2.4V2.4M-2.08-1.2L2.08 1.2M-2.08 1.2L2.08-1.2');
       sky.append(crystal);
     }
-    // A faint vapor trail stays visible as the plane redraws the outline.
-    const vapor = document.createElementNS(svgNS, 'g');
-    vapor.classList.add('vapor');
-    for (const line of sky.querySelectorAll('polyline')) {
-      const trail = document.createElementNS(svgNS, 'path');
-      trail.setAttribute('d', 'M' + line.getAttribute('points'));
-      vapor.append(trail);
-    }
-    sky.prepend(vapor);
-    const plane = document.createElementNS(svgNS, 'path');
-    plane.classList.add('skywriter');
-    plane.setAttribute('d', 'M6 0Q5 -1 1 -1L-1 -5H-2L-1.5 -1L-4 -.6L-5 -2H-6L-5 0L-6 2H-5L-4 .6L-1.5 1L-2 5H-1L1 1Q5 1 6 0');
-    const flight = document.createElementNS(svgNS, 'animateMotion');
-    flight.setAttribute('path', vapor.firstChild.getAttribute('d'));
-    flight.setAttribute('rotate', 'auto');
-    flight.setAttribute('dur', '1.15s');
-    flight.setAttribute('begin', 'indefinite');
-    plane.append(flight);
-    sky.append(plane);
-    function fly() {
-      if (document.documentElement.dataset.theme === 'light' && !reducedMotion.matches) {
-        flight.beginElement();
-      }
-    }
-    link.addEventListener('pointerenter', fly);
-    link.addEventListener('focus', () => { if (!link.matches(':hover')) fly(); });
     const label = document.createElement('span');
     label.textContent = link.textContent;
     link.replaceChildren(sky, label);
@@ -187,32 +161,24 @@
 
   const themeSwitch = document.querySelector('.theme-switch');
   const themeChoices = [...themeSwitch.querySelectorAll('[data-theme-choice]')];
-  let preference = 'system';
-  try {
-    const stored = localStorage.getItem('portfolio-theme');
-      const saved = stored === 'golden' ? 'snow' : stored;
-    if (['system', 'dark', 'light', 'snow'].includes(saved)) preference = saved;
-  } catch {}
-
   function setTheme(value) {
-    preference = ['system', 'dark', 'light', 'snow'].includes(value) ? value : 'system';
-    const theme = preference === 'system' ? 'dark' : preference;
-    document.documentElement.dataset.themePreference = preference;
-    document.documentElement.dataset.theme = theme;
+    const theme = applyScene(value);
+    const preference = document.documentElement.dataset.themePreference;
     scene.querySelector('.constellations').setAttribute('aria-label',
-      theme === 'light' ? 'Skywriting shortcuts' : theme === 'snow' ? 'Snowflake shortcuts' : 'Night sky shortcuts');
+      theme === 'snow' ? 'Snowflake shortcuts' : 'Night sky shortcuts');
     for (const button of themeChoices) {
-      const choice = button.dataset.themeChoice;
-      button.setAttribute('aria-pressed', String(preference === choice));
+      button.setAttribute('aria-pressed', String(preference === button.dataset.themeChoice));
     }
-    document.querySelector('meta[name="theme-color"]').content = ({light:'#f2f5ed',snow:'#edf5fa',dark:'#151d25'})[theme];
   }
-  setTheme(preference);
+  setTheme(document.documentElement.dataset.themePreference);
+  deviceDark.addEventListener('change', () => {
+    if (document.documentElement.dataset.themePreference === 'system') setTheme('system');
+  });
   themeSwitch.hidden = false;
   for (const button of themeChoices) {
     button.addEventListener('click', () => {
       setTheme(button.dataset.themeChoice);
-      try { localStorage.setItem('portfolio-theme', preference); } catch {}
+      try { localStorage.setItem('portfolio-theme', button.dataset.themeChoice); } catch {}
     });
   }
   window.addEventListener('storage', event => {
