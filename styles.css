@@ -345,10 +345,12 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 .constellations a:nth-child(5){--x:65%;--y:calc(100% + 4px);--tilt:13deg}
 .constellations a:nth-child(6){--x:90%;--y:calc(100% + 20px);--tilt:-6deg}
 .constellations svg{
-  width:91%;rotate:var(--tilt);overflow:visible;opacity:.79;fill:currentColor;
-  transition:scale .28s,opacity .28s;filter:drop-shadow(0 0 2px #bdd9ff80);
+  width:91%;rotate:var(--tilt);overflow:visible;opacity:calc(.79 + .21 * var(--near,0));fill:currentColor;
+  transition:scale .28s,opacity .15s,filter .18s;filter:drop-shadow(0 0 calc(2px + 2px * var(--near,0)) #bdd9ff80);
 }
-.constellations polyline{fill:none;stroke:currentColor;stroke-width:.7;opacity:.34;transition:opacity .28s}
+.constellations polyline{fill:none;stroke:currentColor;stroke-width:.7;stroke-linejoin:round;stroke-linecap:round;opacity:calc(var(--line-alpha,.34) + .38 * var(--near,0));transition:opacity .15s}
+.constellations a[aria-current]{color:#f6d79f;--line-alpha:.49}
+.constellations a[aria-current] svg{filter:drop-shadow(0 0 calc(3px + 2px * var(--near,0)) #ffcb717a)}
 @keyframes star-twinkle{
   0%,60%,100%{transform:scale(1)}
   80%{transform:scale(1.32)}
@@ -388,7 +390,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   .constellations a:nth-child(4){--x:53%;--y:23%}
   .constellations a:nth-child(5){--x:65%;--y:calc(100% - 7px)}
   .constellations a:nth-child(6){--x:94%;--y:calc(100% + 35px)}
-  .constellations polyline{opacity:.5}
+  .constellations{--line-alpha:.5}
   .constellations span{font-size:12px}
 }
 @media(max-width:520px){

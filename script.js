@@ -1,6 +1,7 @@
 (() => {
   const navigation = document.querySelector('.navigation');
   const links = [...navigation.querySelectorAll('a')];
+  const skyLinks = [...document.querySelectorAll('.constellations a')];
   const mark = navigation.querySelector('.navigation-mark');
   const sectionLayout = document.querySelector('.section-layout');
   const panels = [...document.querySelectorAll('.panel')];
@@ -30,6 +31,10 @@
       if (link !== activeLink) link.removeAttribute('aria-current');
     }
     activeLink.setAttribute('aria-current', 'page');
+    for (const link of skyLinks) {
+      if (link.hash === activeLink.hash) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
     for (const panel of panels) panel.hidden = panel.id !== active;
     positionMark(animate);
   }
@@ -42,14 +47,34 @@
 
   // A shared coordinate is a single star even where strokes meet.
   const svgNS = 'http://www.w3.org/2000/svg';
-  for (const link of document.querySelectorAll('.constellations a')) {
+  // Vary the pencil line between fixed vertices, never the stars themselves.
+  function pencilLine(points) {
+    const vertices = points.split(' ').map(pair => pair.split(',').map(Number));
+    const line = [vertices[0]];
+    for (let i = 1; i < vertices.length; i++) {
+      const [x, y] = vertices[i - 1];
+      const [endX, endY] = vertices[i];
+      const dx = endX - x, dy = endY - y;
+      const length = Math.hypot(dx, dy);
+      const steps = Math.ceil(length / 3);
+      for (let j = 1; j < steps; j++) {
+        const t = j / steps;
+        const offset = .4 * Math.sin(x + endY + 5 * t) + .17 * Math.sin(7 * j + y);
+        line.push([x + t * dx - offset * dy / length, y + t * dy + offset * dx / length]);
+      }
+      line.push(vertices[i]);
+    }
+    return line.join(' ');
+  }
+
+  for (const link of skyLinks) {
     const sky = document.createElementNS(svgNS, 'svg');
     sky.setAttribute('viewBox', '0 0 48 44');
     sky.setAttribute('aria-hidden', 'true');
     const stars = new Set();
     for (const points of link.dataset.stars.split('|')) {
       const stroke = document.createElementNS(svgNS, 'polyline');
-      stroke.setAttribute('points', points);
+      stroke.setAttribute('points', pencilLine(points));
       stroke.setAttribute('pathLength', '1');
       sky.append(stroke);
       for (const point of points.split(' ')) stars.add(point);
@@ -70,6 +95,31 @@
     label.textContent = link.textContent;
     link.replaceChildren(sky, label);
   }
+
+  const scene = document.querySelector('.hero-scene');
+  let proximityFrame;
+  scene.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || document.documentElement.dataset.theme !== 'dark') return;
+    cancelAnimationFrame(proximityFrame);
+    proximityFrame = requestAnimationFrame(() => {
+      const strengths = skyLinks.map(link => {
+        const box = link.getBoundingClientRect();
+        const distance = Math.hypot(event.clientX - box.left - box.width / 2,
+          event.clientY - box.top - box.height / 2);
+        const gap = Math.max(0, distance - box.width / 2);
+        return Math.max(0, 1 - gap / 125) ** 2;
+      });
+      skyLinks.forEach((link, i) => link.style.setProperty('--near', strengths[i].toFixed(2)));
+    });
+  }, { passive: true });
+
+  function clearProximity() {
+    cancelAnimationFrame(proximityFrame);
+    skyLinks.forEach(link => link.style.removeProperty('--near'));
+  }
+  scene.addEventListener('pointerleave', clearProximity);
+  window.addEventListener('blur', clearProximity);
+  window.addEventListener('scroll', clearProximity, { passive: true });
 
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     if (!allowed.has(link.hash.slice(1))) continue;
@@ -134,6 +184,67 @@
   window.addEventListener('storage', event => {
     if (event.key === 'portfolio-theme' || event.key === null) setTheme(event.newValue);
   });
+
+  // Introduce the shortcuts once per tab, after the name has landed.
+  function introduceSky() {
+    const root = document.documentElement;
+    const replay = new URLSearchParams(location.search).has('discover');
+    const key = 'portfolio-sky-intro';
+    if (reducedMotion.matches) return;
+    try { if (!replay && sessionStorage.getItem(key)) return; } catch {}
+
+    const sky = document.querySelector('.constellations');
+    const pulses = [];
+    let started = false;
+    let stopped = false;
+    function stop() {
+      stopped = true;
+      observer.disconnect();
+      pulses.forEach(pulse => pulse.cancel());
+      sky.removeEventListener('pointerover', stop);
+      sky.removeEventListener('focusin', stop);
+      reducedMotion.removeEventListener('change', stop);
+    }
+    async function start() {
+      if (root.classList.contains('opening')) return;
+      if (root.dataset.theme !== 'dark') {
+        if (started) stop();
+        return;
+      }
+      if (started || reducedMotion.matches) return;
+      started = true;
+      try { sessionStorage.setItem(key, '1'); } catch {}
+      sky.addEventListener('pointerover', stop);
+      sky.addEventListener('focusin', stop);
+      reducedMotion.addEventListener('change', stop);
+
+      // Removing .opening starts a separate CSS fade on the sky navigation.
+      // Wait for that fade, excluding the continuous twinkle on child stars.
+      if (document.readyState !== 'complete') {
+        await new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+      }
+      await new Promise(requestAnimationFrame);
+      if (stopped) return;
+      await Promise.allSettled(sky.getAnimations().map(animation => animation.finished));
+      if (stopped) return;
+
+      // Flash only the starlight. Hover owns the outlines, zoom and labels.
+      skyLinks.forEach((link, index) => {
+        const pulse = link.querySelector('svg').animate([
+          { offset: 0 },
+          { offset: .32, color: '#ffdc91', opacity: 1,
+            filter: 'drop-shadow(0 0 5px #ffc65d) brightness(1.25)' },
+          { offset: 1 }
+        ], { duration: 850, delay: 200 + index * 150, easing: 'ease-out' });
+        pulses.push(pulse);
+      });
+      pulses[pulses.length - 1].onfinish = stop;
+    }
+    const observer = new MutationObserver(start);
+    observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    start();
+  }
+  introduceSky();
 
   if (navigator.clipboard?.writeText) {
     for (const row of document.querySelectorAll('.contact-email')) {
