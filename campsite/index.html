@@ -41,6 +41,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 }
 @media(max-width:600px){.scene:before{inset-inline:-45%}header{padding-top:15px}p{font-size:15px}.moon{left:79%}.art{width:690px}h1{max-width:10ch}}
 </style>
+<link rel="stylesheet" href="camp.css">
 </head>
 <body>
 <main>
@@ -49,8 +50,8 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <h1>Off the <em>Beaten Path</em></h1>
 <p>You found my little corner of the internet. Pull up a log and stay a while.</p></section>
 <div class="scene">
-<img class="moon" src="/assets/night-pencil-moon.png" alt="">
-<svg class="art" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<img role="button" tabindex="0" aria-label="Show the hiker the moon" class="moon" src="/assets/night-pencil-moon.png" alt="">
+<svg class="art" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet" aria-label="Campsite">
 <defs>
 <radialGradient id="glow"><stop stop-color="#ffb238" stop-opacity=".89"/><stop offset=".5" stop-color="#f97324" stop-opacity=".28"/><stop offset="1" stop-color="#f36220" stop-opacity="0"/></radialGradient>
 <linearGradient id="canvas" x2=".9" y2=".35"><stop stop-color="#6c3932"/><stop offset=".6" stop-color="#bb5d2c"/><stop offset="1" stop-color="#f99b3c"/></linearGradient>
@@ -66,7 +67,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <use href="#fir" transform="translate(145 6) scale(2.2)"/><use href="#fir" transform="translate(79 138) scale(1.2)"/><use href="#fir" transform="translate(835 22) scale(2.1)"/><use href="#fir" transform="translate(903 100) scale(1.7)"/>
 </g>
 <ellipse cx="498" cy="306" rx="220" ry="51" fill="url(#glow)" opacity=".56"/>
-<g stroke="#452d28" stroke-linejoin="round">
+<g id="tent" role="button" tabindex="0" aria-label="Enter tent" stroke="#452d28" stroke-linejoin="round">
 <path fill="url(#canvas)" d="M277 285L343 181 422 207 465 293 361 299Z"/>
 <path fill="url(#door)" d="M357 299L422 207 465 293Z"/>
 <path fill="#58332a" d="M390 297L423 224 436 295Z"/>
@@ -74,15 +75,19 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <path fill="none" stroke="#ffd799" opacity=".66" d="M249 290L343 181 423 207 483 299M341 183L361 299M422 207L357 299"/>
 <path stroke="#502f26" stroke-width="3" d="M416 200L428 214M427 200L416 215"/>
 </g>
-<g transform="translate(610 275)" stroke="#131b24" stroke-linecap="round">
+<g id="hiker" role="button" tabindex="0" aria-label="Say hello" transform="translate(610 275)" stroke="#131b24" stroke-linecap="round">
 <path d="M-39 20L38 15" stroke-width="17"/><path d="M-41 14L30 9" stroke="#985132" stroke-width="3"/>
-<circle cx="-9" cy="-43" r="11" fill="#151c26"/><path d="M-24-46H3L-2-54H-15Z" fill="#392c2a" stroke-width="3"/>
+<rect x="-49" y="-63" width="90" height="95" fill="transparent" stroke="none"/>
+<g id="head"><circle cx="-9" cy="-43" r="11" fill="#151c26"/><path d="M-24-46H3L-2-54H-15Z" fill="#392c2a" stroke-width="3"/>
+<path d="M-18-44L-21-40H-18L-16-36" fill="#cc804e" stroke="none"/>
+<g id="eyes" stroke="#ffd493" stroke-width="1.8"><path d="M-15-42h1M-8-42h1"/></g></g>
+<g id="arm" stroke-width="7"><path d="M0-24L16-31 14-51" fill="none"/><path d="M14-51l-1-4" stroke="#eaa364"/></g>
 <path d="M-6-27L3 3" stroke-width="25"/><path d="M3 3L-29 4 -42 30H-49" fill="none" stroke-width="10"/>
-<path d="M-12-26L-25-6 -43-13" fill="none" stroke-width="7"/>
+<path d="M-12-26L-25-6" fill="none" stroke-width="7"/>
 <path d="M-18-36L-5-31 -10-26 -22-9" fill="none" stroke="#e78a43" stroke-width="4"/>
-<path d="M-50-20H-40V-12H-50Z" fill="#e8b677"/>
+<g id="cup"><path d="M-25-6L-43-13" stroke-width="7"/><path d="M-50-20H-40V-12H-50Z" fill="#e8b677"/></g><text id="reaction" x="6" y="-74" text-anchor="middle" fill="#ffe2a6" stroke="none"></text>
 </g>
-<g transform="translate(510 302)">
+<g transform="translate(510 302)"><g id="bonfire">
 <ellipse class="light" cy="-15" rx="107" ry="90" fill="url(#glow)"/>
 <g id="heat">
 <path class="flame" fill="#fb6928" d="M-17 2Q-26-12-13-31Q-13-20-8-22Q4-33-3-53Q13-41 9-22Q16-23 17-33Q31-11 16 2Z"/>
@@ -92,7 +97,8 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <g id="sparks" fill="#ffda70"></g>
 <path stroke="#502d22" stroke-width="8" stroke-linecap="round" d="M-21 4L19-2M-17-3L22 6"/>
 <path stroke="#ef8441" stroke-width="2" d="M-18-6L21 3"/>
-</g>
+</g></g>
+<g id="fire" role="button" tabindex="0" aria-label="Roast a marshmallow"><rect x="480" y="241" width="60" height="77" fill="transparent"/></g>
 </svg>
 <button type="button">Add a log to the fire</button>
 </div>
@@ -124,5 +130,121 @@ button.onclick=()=>{
   timer=setTimeout(()=>button.textContent='Add a log to the fire',4000);
 };
 </script>
+<dialog aria-label="Inside the tent">
+<button class="back">← Back outside</button>
+<div class="room">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#101c38"/><stop offset=".62" stop-color="#556483"/><stop offset="1" stop-color="#ee9673"/></linearGradient>
+<radialGradient id="cloth" cx=".44" cy=".7" r=".53"><stop stop-color="#ffac45"/><stop offset=".32" stop-color="#be5b28"/><stop offset=".7" stop-color="#612a27"/><stop offset="1" stop-color="#281923"/></radialGradient>
+<radialGradient id="rug" cx=".39" cy="0" r=".53"><stop stop-color="#ae5733"/><stop offset=".6" stop-color="#50272a"/><stop offset="1" stop-color="#1a1721"/></radialGradient>
+<radialGradient id="shine"><stop stop-color="#fff7b3"/><stop offset=".28" stop-color="#ffa632" stop-opacity=".67"/><stop offset="1" stop-color="#fa621b" stop-opacity="0"/></radialGradient>
+<pattern id="keys" width="21" height="8" patternUnits="userSpaceOnUse"><rect width="19" height="6" rx="1" fill="#201c26"/></pattern>
+<path id="pine" d="M0 0L-19 52-11 48-34 87-19 82-47 129-24 119-57 169H57L26 120 48 130 20 82 34 87 11 48 19 52Z"/>
+</defs>
+<path fill="url(#cloth)" d="M-1500-1200H2500V600H-1500Z"/>
+<path fill="#411d21" opacity=".48" d="M500 0L-500 440 500 65 0 445 500 120 1260 510 500 64 1440 290Z"/>
+<path fill="none" stroke="#e49352" opacity=".55" stroke-width="2" d="M-500 450L500 45 1500 450M-500 445L500 40 1500 445"/>
+<clipPath id="opening"><path d="M500 45Q410 237 108 463H905Q592 238 500 45"/></clipPath>
+<g clip-path="url(#opening)">
+<path fill="url(#night)" d="M500 44Q412 227 143 475H857Q570 196 500 44"/>
+<image href="/assets/night-stars.svg" x="332" y="145" width="336" height="170"/>
+<image href="/assets/night-pencil-moon.png" x="489" y="140" width="35" height="35"/>
+<image href="/assets/mount-charleston-night.webp" x="245" y="217" width="510" height="210" preserveAspectRatio="none"/>
+<g fill="#142332"><use href="#pine" x="382" y="229"/><use href="#pine" x="595" y="247"/><use href="#pine" x="674" y="192"/><use href="#pine" x="318" y="205"/></g>
+<path fill="#101b25" d="M80 360Q493 390 936 348V485H80Z"/>
+<ellipse cx="503" cy="367" rx="83" ry="48" fill="url(#shine)"/>
+<path fill="#ff8234" d="M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z"><animate attributeName="d" dur="1s" repeatCount="indefinite" values="M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z;M490 368Q488 356 498 335Q507 359 511 327Q525 356 513 368Z;M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z"/></path>
+<path fill="#ffe8a1" d="M495 367L506 342 511 367Z"/>
+<path d="M483 370L518 366M486 366L515 372" stroke="#502820" stroke-width="5"/>
+</g>
+<!-- Folded canvas and double stitching -->
+<path fill="#823622" d="M500 45Q409 241 115 462L60 469 323 171Z M500 45Q603 252 900 470L955 485 695 181Z"/>
+<path fill="#341d24" d="M500 45L303 193 110 460Q419 235 500 45M500 45L730 200 905 475Q602 244 500 45"/>
+<path fill="none" stroke="#ffbe65" stroke-width="4" d="M108 463Q410 237 500 45Q592 238 905 475"/>
+<path fill="none" stroke="#eb9451" stroke-dasharray="4 5" d="M90 463Q410 222 500 35Q590 233 926 475"/>
+<path fill="url(#rug)" d="M-1500 500L500 413 2500 500V1700H-1500Z"/>
+<path fill="#2d2025" d="M-600 970L334 427H696L1500 970Z"/>
+<path stroke="#a36548" fill="none" stroke-width="4" d="M-80 700L345 430M60 700L367 430M1000 700L680 430M920 700L655 430"/>
+<!-- sleeping bag -->
+<g transform="rotate(18 813 550)">
+<rect x="735" y="404" width="245" height="510" rx="91" fill="#192733"/>
+<rect x="740" y="404" width="198" height="510" rx="82" fill="#365057"/>
+<rect x="757" y="420" width="166" height="94" rx="45" fill="#17212d"/>
+<path fill="#d69b68" d="M750 426Q820 405 920 422L907 488Q817 474 768 495Z"/>
+<path d="M750 525Q830 498 931 519M742 576Q803 552 934 570M742 632Q831 598 934 626M740 687Q816 659 935 680" fill="none" stroke="#233544" stroke-width="7"/>
+<path d="M741 510V840" stroke="#e3914c" stroke-width="4"/>
+</g>
+<!-- lantern and journals -->
+<g transform="translate(226 458)">
+<ellipse cy="21" rx="114" ry="20" fill="#271a21"/>
+<ellipse cy="-40" rx="194" ry="197" fill="url(#shine)"/>
+<path d="M-23-100C-50-199 50-199 23-100M-24 0Q-55-35-27-94H27Q55-35 24 0" fill="none" stroke="#48241e" stroke-width="6"/>
+<rect x="-24" y="-80" width="48" height="82" rx="16" fill="#ffdb65"/>
+<ellipse cy="-35" rx="14" ry="30" fill="#fffaca"/>
+<path fill="#422427" d="M-35-79L-18-103V-117H18V-103L35-79ZM-30-9H30L42 16H-42Z"/>
+<path stroke="#ffb853" stroke-width="3" d="M-31-84H30M-31 0H30"/>
+</g>
+<g transform="translate(98 536) rotate(-9)">
+<path fill="#1f3942" d="M0 0L45-49H198L158 0V32H0Z"/>
+<path fill="#e4b076" d="M8 5H158V25H8Z"/>
+<path fill="#893729" d="M12-27L52-74H186L146-27V0H12Z"/>
+<path fill="#ffd494" d="M19-23H146V-4H19Z"/>
+<path stroke="#ffc97a" fill="none" d="M78-45L99-63 108-55 117-61 131-45Z"/>
+</g>
+<ellipse cx="500" cy="610" rx="230" ry="28" fill="#14141c"/>
+<rect x="348" y="382" width="304" height="207" rx="11" fill="#151824" stroke="#997061" stroke-width="3"/>
+<g id="keyboard">
+<path fill="#6c6061" d="M348 585H652L687 626H313Z"/>
+<path fill="url(#keys)" d="M355 586H645L666 610H334Z"/>
+<path fill="#413944" d="M465 613H535L540 624H460Z"/>
+<path fill="#37303b" d="M313 626H687L677 634H323Z"/>
+</g>
+</svg>
+
+<button class="computer" aria-label="Open laptop"></button>
+<div class="screen"><iframe title="Portfolio on the laptop" tabindex="-1"></iframe></div>
+<svg class="deck" viewBox="313 585 374 49" aria-hidden="true"><use href="#keyboard"/></svg>
+</div>
+</dialog>
+<dialog id="roast" aria-label="By the fire">
+<button class="back">← Back to camp</button>
+<button class="view" aria-label="Take marshmallow off the fire">
+<svg viewBox="0 0 800 650" aria-hidden="true">
+<defs>
+<linearGradient id="bark" x2="0" y2="1"><stop stop-color="#ffb269"/><stop offset=".32" stop-color="#a35632"/><stop offset="1" stop-color="#3e2021"/></linearGradient>
+<linearGradient id="sugar" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fdaa55" stop-opacity="0"/><stop offset="1" stop-color="#dc5317" stop-opacity=".7"/></linearGradient>
+</defs>
+<g fill="#101b25">
+<path d="M-3000 160Q-100 241 400 361Q964 252 3800 180V2600H-3000Z"/>
+<use href="#fir" transform="translate(90 29) scale(2.6)"/><use href="#fir" transform="translate(209 167) scale(1.6)"/>
+<use href="#fir" transform="translate(657 70) scale(2.5)"/><use href="#fir" transform="translate(765 10) scale(3)"/>
+</g>
+<ellipse cx="400" cy="512" rx="430" ry="102" fill="url(#glow)" opacity=".63"/>
+<g fill="#382730" stroke="#a45736" stroke-width="3">
+<path d="M196 496l26-34 41 4 18 32-32 17-41-3Z M525 501l24-40 44 11 15 31-45 12Z"/>
+<path d="M242 533l29-29 55 9 4 31-60 11Z M490 548l-6-32 55-9 21 28-21 18Z"/>
+</g>
+<use href="#bonfire" transform="translate(400 484) scale(4.15)"/>
+<g id="stick">
+<g transform="translate(400 267) rotate(41)">
+<path d="M-65-3L930-23V24L-65 4Z" fill="url(#bark)" stroke="#4a2520" stroke-width="2"/>
+<path d="M45-3L438-11M126 4L212 3M306 2L385 4" stroke="#ffb361" stroke-width="2" fill="none"/>
+<g id="mallow" fill="#fff5de">
+<rect x="-48" y="-42" width="99" height="84" rx="18"/>
+<rect x="-48" y="-42" width="99" height="84" rx="18" fill="url(#sugar)"/>
+<ellipse cx="39" rx="16" ry="40"/>
+<ellipse cx="39" rx="16" ry="40" fill="#57202b" opacity=".19"/>
+<path d="M38-4L66-5V6L38 4Q34 0 38-4" fill="url(#bark)"/>
+</g>
+<path fill="#c47343" stroke="#5c3025" stroke-width="3" d="M370 16Q327 13 322-11Q323-30 341-27L370-16Q385-44 419-27L472 18 428 86Q365 78 350 49Q338 32 370 16Z"/>
+<path fill="#efaa69" d="M325-14Q330-31 346-20L387 4 379 18Q335 12 325-14"/>
+<path fill="#26384a" stroke="#101b25" stroke-width="6" d="M409 89L459-12 910-81V214Z"/>
+<path stroke="#be784b" stroke-width="4" d="M422 91L471-10"/>
+</g></g>
+</svg>
+</button>
+</dialog>
+<script src="camp.js"></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+.art [role=button],.moon{pointer-events:all;cursor:pointer;transition:filter .3s}
+.art [role=button]:is(:hover,:focus-visible),.moon:is(:hover,:focus-visible),.art:has(#fire:is(:hover,:focus-visible)) #heat{filter:drop-shadow(0 0 7px #ffc171)}
+#head{transform-origin:-8px -34px;transition:transform .4s}
+#arm{transform-origin:0 -24px;opacity:0}
+#eyes{opacity:0}
+#hiker:hover #eyes,#hiker.awake #eyes{opacity:1}
+#cup{transform-origin:-25px -6px;animation:sip 10s infinite}
+#hiker.awake #cup,#hiker:hover #cup{animation:none}
+#reaction{font:italic 20px Georgia;paint-order:stroke;stroke:#16212d;stroke-width:3px}
+#fire{touch-action:none}
+@keyframes sip{0%,75%,100%{transform:rotate(0)}85%,91%{transform:rotate(84deg) translateX(-5px)}}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(ellipse at 22% 70%,#ad542b,#52262a 51%,#211922);overflow:hidden;color:#ffe0ad}
+dialog[open]{display:grid;place-items:center;animation:enter .45s ease-out}
+@keyframes enter{from{opacity:0;transform:scale(.96)}}
+.room{position:relative;width:min(100vw,143dvh);aspect-ratio:10/7}
+.room svg{display:block;width:100%;overflow:visible}
+.room button,dialog .back{background:none;border:0;border-radius:0;padding:0;translate:none;bottom:auto}
+dialog .back{left:5%;top:4%;z-index:5;font:15px Arial;text-shadow:0 1px 5px #111;padding:10px}
+dialog .back:hover{text-decoration:underline}
+.room .computer{left:35%;top:55%;width:32%;height:33%}
+.screen{position:absolute;left:35.8%;top:56.3%;width:28.4%;aspect-ratio:16/10;background:#172438;overflow:hidden;pointer-events:none}
+iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
+.computer:hover+.screen{filter:brightness(1.18);box-shadow:0 0 25px #ffe6af66}
+.room .deck{display:none}
+.zoom{--display-width:min(76vw,108dvh);--display-height:calc(var(--display-width) * .625)}
+.zoom .deck{display:block;position:fixed;left:50%;translate:-50% 0;top:calc(46% + var(--display-height) / 2 + 10px);width:calc((var(--display-width) + 24px) * 374 / 304);z-index:4;pointer-events:none}
+.zoom .screen{position:fixed;left:50%;top:46%;translate:-50% -50%;width:var(--display-width);height:var(--display-height);pointer-events:auto;border-radius:5px;box-shadow:0 0 0 10px #17181f,0 0 0 12px #776158,0 0 0 150vmax #100c13df;z-index:4}
+@media(max-aspect-ratio:1/1){.room{width:min(142vw,125dvh);left:0}dialog[open]{display:flex;justify-content:center;align-items:center}.room{flex-shrink:0}.zoom{--display-width:min(86vw,38dvh);--display-height:calc(var(--display-width) / .56)}.zoom .deck{width:98vw;max-width:calc(var(--display-width) * 1.32)}}
+@media(prefers-reduced-motion:reduce){#cup,dialog[open]{animation:none}}
+#mallow{transition:fill 1s} body:has(dialog[open]){overflow:hidden}
+
+.art [role=button]:focus:not(:focus-visible){outline:none}
+.art [role=button]:focus-visible{outline:1px dashed #ffd694;outline-offset:4px}
+.zoom .back{top:1%}
+#roast{background:url(/assets/night-stars.svg) center top/700px auto,linear-gradient(#101a2e,#354a64 32%,#ac7463 57%,#101b25 58%)}
+#roast .view{position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;border-radius:0;translate:none;overflow:hidden;background:url(/assets/mount-charleston-night.webp) center 32%/max(110%,850px) 55% no-repeat}
+.view svg{width:100%;height:100%;overflow:visible}
+#stick{transform-origin:780px 610px;transition:transform .55s ease-out}
+#stick.lifted{transform:rotate(18deg) scale(1.08)}
+#roast:not([open]) #mallow{transition:none}
+@media(prefers-reduced-motion:reduce){#stick{transition:none}}
