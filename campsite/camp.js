@@ -21,7 +21,8 @@ function fitLaptop(){
 new ResizeObserver(fitLaptop).observe($('.screen'));
 $('#tent').onclick = () => {
   room.showModal();
-  if(!frame.hasAttribute('src')) frame.src='/';
+  // Request fresh homepage HTML on first entry, then preserve laptop navigation.
+  if(!frame.hasAttribute('src')) frame.src='/?laptop='+Date.now();
   fitLaptop();
 };
 function zoom(open){

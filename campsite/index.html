@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#121c31">
 <meta name="robots" content="noindex">
+<script>
+  const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+  function syncCamp() {
+    let choice;
+    try { choice = localStorage.getItem('portfolio-theme'); } catch {}
+    const winter = ['snow', 'light', 'golden'].includes(choice) ||
+      (choice !== 'dark' && !deviceDark.matches);
+    document.documentElement.classList.toggle('winter', winter);
+    document.querySelector('meta[name="theme-color"]').content = winter ? '#e5f1fa' : '#121c31';
+  }
+  syncCamp();
+  deviceDark.addEventListener('change', syncCamp);
+  window.addEventListener('pageshow', syncCamp);
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === 'portfolio-theme') syncCamp();
+  });
+</script>
+<link rel="stylesheet" href="winter.css">
 <title>Off the Beaten Path · Eshan Garkhedkar</title>
 <style>
 *{box-sizing:border-box}
@@ -56,16 +74,26 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <radialGradient id="glow"><stop stop-color="#ffb238" stop-opacity=".89"/><stop offset=".5" stop-color="#f97324" stop-opacity=".28"/><stop offset="1" stop-color="#f36220" stop-opacity="0"/></radialGradient>
 <linearGradient id="canvas" x2=".9" y2=".35"><stop stop-color="#6c3932"/><stop offset=".6" stop-color="#bb5d2c"/><stop offset="1" stop-color="#f99b3c"/></linearGradient>
 <linearGradient id="door" x2="0" y2="1"><stop stop-color="#ffb33d"/><stop offset="1" stop-color="#ffe390"/></linearGradient>
-<path id="fir" d="M0 0L-6 18 -3 17 -13 33 -6 30 -20 49 -10 46 -24 66 -11 61 -30 86 -15 81 -34 102 -20 99 -38 119 -4 113 -4 137 4 137 4 114 36 121 19 99 32 103 14 80 29 88 12 61 23 67 10 45 19 51 6 30 12 34 4 16 7 19Z"/>
+<g id="fir"><path d="M0 0L-6 18 -3 17 -13 33 -6 30 -20 49 -10 46 -24 66 -11 61 -30 86 -15 81 -34 102 -20 99 -38 119 -4 113 -4 137 4 137 4 114 36 121 19 99 32 103 14 80 29 88 12 61 23 67 10 45 19 51 6 30 12 34 4 16 7 19Z"/>
+<path class="snow" fill="#effaff" d="M0-1L-6 18-1 14 5 19ZM-4 19L-13 34-5 29 1 31 6 27 13 34 4 19 0 23ZM-7 32L-20 50-9 45-4 48 2 41 10 46 19 51 7 33 2 37 -3 35ZM-10 48L-25 67-12 61-7 63 0 57 10 63 14 62 24 68 11 49 7 53 0 49-5 55ZM-13 64L-31 87-17 81-9 82 0 76 9 81 13 78 29 88 12 65 3 71-3 67-8 70ZM-16 83L-35 103-19 98-9 99 1 92 12 97 16 94 32 104 15 82 6 86-2 82-9 88ZM-21 100L-38 119-21 111-9 112 1 105 14 112 20 110 36 121 18 100 9 104 2 99-7 105Z"/></g>
+<linearGradient id="powder" x2="0" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#b9d4e9"/></linearGradient>
 </defs>
-<g fill="#182836">
+<g class="far" fill="#182836">
 <path d="M-10000 110H-160Q-81 110 0 155Q215 275 405 266T751 227L1000 135Q1092 101 1170 101H11000V420H-10000Z"/>
 <use href="#fir" transform="translate(229 75) scale(1.55)"/><use href="#fir" transform="translate(285 151) scale(.99)"/><use href="#fir" transform="translate(754 90) scale(1.28)"/><use href="#fir" transform="translate(680 167) scale(.82)"/>
 </g>
-<g fill="#101b25">
+<g class="near" fill="#101b25">
 <path d="M-10000 197H-240Q-140 197 0 217Q239 251 372 271T663 268Q844 233 1000 219Q1156 205 1250 205H11000V420H-10000Z"/>
 <use href="#fir" transform="translate(145 6) scale(2.2)"/><use href="#fir" transform="translate(79 138) scale(1.2)"/><use href="#fir" transform="translate(835 22) scale(2.1)"/><use href="#fir" transform="translate(903 100) scale(1.7)"/>
 </g>
+<g class="snow" fill="#81a7c6" opacity=".45">
+<ellipse cx="374" cy="292" rx="110" ry="12"/><ellipse cx="604" cy="300" rx="70" ry="10"/>
+<path d="M13 306Q155 284 278 303Q130 296 13 306M697 277Q811 242 997 267Q816 259 697 277"/>
+<g transform="translate(670 319) rotate(-50)">
+<rect x="-4" width="8" height="17" rx="4"/><rect x="8" y="20" width="8" height="17" rx="4"/>
+<rect x="-4" y="40" width="8" height="17" rx="4"/><rect x="8" y="60" width="8" height="17" rx="4"/>
+<rect x="-4" y="80" width="8" height="17" rx="4"/><rect x="8" y="100" width="8" height="17" rx="4"/>
+</g></g>
 <ellipse cx="498" cy="306" rx="220" ry="51" fill="url(#glow)" opacity=".56"/>
 <g id="tent" role="button" tabindex="0" aria-label="Enter tent" stroke="#452d28" stroke-linejoin="round">
 <path fill="url(#canvas)" d="M277 285L343 181 422 207 465 293 361 299Z"/>
@@ -73,6 +101,8 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 <path fill="#58332a" d="M390 297L423 224 436 295Z"/>
 <path fill="#fca238" d="M423 224L436 295 450 293Z"/>
 <path fill="none" stroke="#ffd799" opacity=".66" d="M249 290L343 181 423 207 483 299M341 183L361 299M422 207L357 299"/>
+<path class="snow" stroke="none" fill="url(#powder)" d="M313 226L339 181Q342 175 351 178L424 203 442 244 420 213 403 236Q398 241 398 232L384 231Q373 241 369 230L350 225 342 230 331 219Z"/>
+<path class="snow" fill="#f5fbff" stroke="none" d="M262 291Q279 279 295 287T331 295L318 299Z M427 297Q445 285 454 291T480 299Z"/>
 <path stroke="#502f26" stroke-width="3" d="M416 200L428 214M427 200L416 215"/>
 </g>
 <g id="hiker" role="button" tabindex="0" aria-label="Say hello" transform="translate(610 275)" stroke="#131b24" stroke-linecap="round">
@@ -151,12 +181,13 @@ button.onclick=()=>{
 <image href="/assets/night-stars.svg" x="332" y="145" width="336" height="170"/>
 <image href="/assets/night-pencil-moon.png" x="489" y="140" width="35" height="35"/>
 <image href="/assets/mount-charleston-night.webp" x="245" y="217" width="510" height="210" preserveAspectRatio="none"/>
-<g fill="#142332"><use href="#pine" x="382" y="229"/><use href="#pine" x="595" y="247"/><use href="#pine" x="674" y="192"/><use href="#pine" x="318" y="205"/></g>
-<path fill="#101b25" d="M80 360Q493 390 936 348V485H80Z"/>
+<g class="inside-trees" fill="#142332"><use href="#pine" x="382" y="229"/><use href="#pine" x="595" y="247"/><use href="#pine" x="674" y="192"/><use href="#pine" x="318" y="205"/></g>
+<path class="clearing" fill="#101b25" d="M80 360Q493 390 936 348V485H80Z"/>
 <ellipse cx="503" cy="367" rx="83" ry="48" fill="url(#shine)"/>
 <path fill="#ff8234" d="M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z"><animate attributeName="d" dur="1s" repeatCount="indefinite" values="M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z;M490 368Q488 356 498 335Q507 359 511 327Q525 356 513 368Z;M490 368Q479 356 494 341Q492 359 503 319Q525 356 513 368Z"/></path>
 <path fill="#ffe8a1" d="M495 367L506 342 511 367Z"/>
 <path d="M483 370L518 366M486 366L515 372" stroke="#502820" stroke-width="5"/>
+<image class="snow" href="/assets/snowfall.svg" x="180" y="75" width="640" height="360" preserveAspectRatio="none"/>
 </g>
 <!-- Folded canvas and double stitching -->
 <path fill="#823622" d="M500 45Q409 241 115 462L60 469 323 171Z M500 45Q603 252 900 470L955 485 695 181Z"/>
@@ -215,7 +246,7 @@ button.onclick=()=>{
 <linearGradient id="bark" x2="0" y2="1"><stop stop-color="#ffb269"/><stop offset=".32" stop-color="#a35632"/><stop offset="1" stop-color="#3e2021"/></linearGradient>
 <linearGradient id="sugar" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fdaa55" stop-opacity="0"/><stop offset="1" stop-color="#dc5317" stop-opacity=".7"/></linearGradient>
 </defs>
-<g fill="#101b25">
+<g class="near" fill="#101b25">
 <path d="M-3000 160Q-100 241 400 361Q964 252 3800 180V2600H-3000Z"/>
 <use href="#fir" transform="translate(90 29) scale(2.6)"/><use href="#fir" transform="translate(209 167) scale(1.6)"/>
 <use href="#fir" transform="translate(657 70) scale(2.5)"/><use href="#fir" transform="translate(765 10) scale(3)"/>
@@ -245,6 +276,6 @@ button.onclick=()=>{
 </svg>
 </button>
 </dialog>
-<script src="camp.js"></script>
+<script src="camp.js?v=2"></script>
 </body>
 </html>

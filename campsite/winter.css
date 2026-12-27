@@ -1,0 +1,35 @@
+.winter{--snow-display:inline}
+.snow{display:var(--snow-display,none)}
+.winter body{background:#bed8ec;color:#172f48}
+.winter main,.winter #roast{background:linear-gradient(#e5f1fa,#a6c8e7 40%,#fff1d9 67%,#d8eaf6 78%)}
+.winter main:before{background-image:url(/assets/day-pencil-sky.png);mix-blend-mode:multiply;opacity:.38}
+.winter small,.winter p{color:#29485f}
+.winter em{color:#255a80}
+.winter .moon{filter:drop-shadow(0 0 14px #fff) brightness(1.15)}
+.winter .scene:before,.winter .room image[href*="mount-charleston"],.winter #roast .view:before{
+  filter:grayscale(1) brightness(2) sepia(.25) hue-rotate(162deg) saturate(2)
+}
+
+.winter .far{fill:#708fa9}
+.winter .far>path{fill:#aac9df}
+.winter .near,.winter .inside-trees{fill:#30516a}
+.winter .near>path,.winter .clearing{fill:url(#powder)}
+.winter .scene button{background:#1f405a;color:#fff7e7;border-color:#fff9;box-shadow:0 4px 14px #385e762e}
+.winter .scene button:hover{background:#325974}
+.winter #reaction{stroke:#eff8ff;fill:#17344b}
+.winter main:after,.winter .scene::after,.winter #roast .view:after{
+  background-image:url(/assets/snowfall.svg);pointer-events:none;
+  animation:fall 16s linear infinite;
+}
+.winter main:after{background-size:215px 215px;animation-name:powder;mask-image:none;opacity:.76}
+.winter .scene:after,.winter #roast .view:after{content:"";position:absolute;inset:0;z-index:2;opacity:.8}
+.winter .scene:after{mask-image:linear-gradient(transparent,#000 25%,transparent 95%)}
+.winter .room path[fill="url(#night)"]{fill:#b5d4ec}
+.winter #roast .view{background:none}
+.winter #roast .view:before{content:"";position:absolute;inset:0;background:url(/assets/mount-charleston-night.webp) center 32%/max(110%,850px) 55% no-repeat;z-index:-1}
+.winter #roast .back{color:#15334d;text-shadow:0 0 5px white}
+@keyframes fall{50%{background-position:36px 180px}to{background-position:0 360px}}
+@keyframes powder{50%{background-position:-22px 107.5px}to{background-position:0 215px}}
+@media(prefers-reduced-motion:reduce){
+  .winter main:after,.winter .scene:after,.winter #roast .view:after{animation:none}
+}
