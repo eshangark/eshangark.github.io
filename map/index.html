@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Explorer’s Map · Eshan Garkhedkar</title>
-<link rel="stylesheet" href="map.css">
-<script src="map.js" defer></script>
+<link rel="stylesheet" href="map.css?v=4">
+<script src="/summit/postcard.js" defer></script>
+<script src="map.js?v=2" defer></script>
+<script src="journal.js?v=3" defer></script>
 </head>
 <body>
 <header><a href="/" aria-label="Home">eg.</a><a href="/campsite/">← Back to camp</a></header>
-<main>
+<main id="front">
 <div id="chart">
 <canvas width="1200" height="1200" aria-hidden="true"></canvas>
 <nav aria-label="Map markers"></nav>
@@ -22,7 +24,21 @@
 <nav aria-label="Portfolio sections"></nav>
 <h2>Hidden trails</h2>
 <nav aria-label="Easter eggs"></nav>
-<p>Checkmarks are saved on this browser.</p>
+<a class="flip" href="#journal">Explorer’s journal <span>Turn over →</span></a>
 </section>
 </main>
+<article id="journal" hidden>
+<div class="mast"><div><small>Trail guide &nbsp; / &nbsp; No. 02</small>
+<h1>Explorer’s <em>Journal</em></h1></div>
+<a href="#front">← Back to map</a></div>
+<div id="summary"><output></output><meter max="20"></meter></div>
+<div id="collection"></div>
+<footer><div><small>Full Circle &nbsp; / &nbsp; Postcard</small><p id="status"></p></div>
+<button id="reward" disabled>View postcard ↗</button></footer>
+<p>Progress stays in this browser.</p>
+</article>
+<dialog><button id="close" aria-label="Close">×</button>
+<canvas id="rewardArt" width="1800" height="1200"></canvas>
+<a download="full-circle.pdf">Save postcard · PDF ↓</a>
+<a download="full-circle.png">PNG ↓</a></dialog>
 </body></html>

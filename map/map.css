@@ -28,3 +28,59 @@ i{margin-left:auto;width:17px;height:17px;border:1px solid #776e55;border-radius
 .visited i:after{content:'✓'}
 h2{margin:22px 0 6px}p{font:italic 14px Georgia;color:#696249;margin:20px 0 0}
 @media(max-width:740px){main{grid-template-columns:1fr}section{padding:24px}h1{font-size:38px}header{height:70px}}
+[hidden]{display:none!important}
+section nav a{padding-block:5px}
+.visited i{background:none;width:32px;height:32px;color:#a54824;border:0;rotate:-11deg}
+.visited i:after{content:none}
+section nav a:nth-child(even) i{rotate:9deg;color:#245349}
+.flip{margin-top:16px;color:#fff2d3;background:#244e45;padding:12px 15px;font-size:18px}
+.flip span{margin-left:auto;font:italic 14px Georgia;white-space:nowrap} @media(max-width:1000px){.flip{font-size:16px;padding-inline:10px;gap:6px}.flip span{font-size:13px}}
+.flip:is(:hover,:focus-visible){color:#fff;background:#8c452c}
+#journal{max-width:1120px;margin:auto;background:linear-gradient(90deg,#f7eac8,#fff5dc 46%,#e4cfaa 49.9%,#fff8e2 50.1%,#f9edce);padding:3% 4%;box-shadow:0 18px 50px #190f16a6}
+.mast,#summary,footer{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.mast a{color:#844224;font:italic 16px Georgia;white-space:nowrap}
+#summary{font-size:13px}
+#collection{display:grid;grid-template-columns:1fr 1fr;gap:0 10%}
+#collection h2{padding-bottom:8px;border-bottom:1px solid #95673770}
+.badge{display:flex;align-items:center;gap:13px;padding:6px 0;break-inside:avoid}
+.badge svg{width:clamp(43px,4.4vw,61px);flex:none;opacity:.42;rotate:-9deg}
+.badge:not(.earned) circle:first-child{stroke-dasharray:3 4}
+.badge:not(.earned) circle:nth-child(2){display:none}
+.badge strong{font:clamp(17px,1.6vw,22px) Georgia}
+.badge span{display:block;font:italic 14px Georgia;color:#705e45;margin-top:3px}
+.earned svg{color:#aa4525;opacity:1}
+.earned:nth-child(odd) svg{color:#226052;rotate:9deg}
+#collection>div:nth-child(3) .earned svg{color:#315d79}
+footer{border-block:1px solid #a3734f70;margin-top:20px;padding:18px 0}
+footer p{margin:5px 0 0}
+button,dialog a{background:#244e45;color:#fff2d3;border:none;padding:12px 16px;font:16px Georgia;cursor:pointer}
+button:disabled{opacity:.52;cursor:default}
+dialog{width:min(92vw,720px);border:0;background:#fff6df;text-align:center;padding:35px 12px 24px}
+dialog::backdrop{background:#150e0cc9}
+#close{position:absolute;right:0;top:0;background:none;color:#243e37;font-size:24px;padding:4px 12px}
+dialog a{display:inline-block;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){
+ #journal:not([hidden]),#front:not([hidden]){animation:turn .45s ease-out}
+ .new svg{animation:ink .65s both}
+}
+@keyframes turn{from{opacity:.5;transform:perspective(1400px) rotateY(-12deg)}}
+@keyframes ink{0%,30%{opacity:0;scale:1.7}70%{scale:.9}100%{scale:1}}
+@media(max-width:740px){
+ #journal{padding:24px;background:#fbefd2}
+ #collection{display:block}
+ .mast,footer{flex-wrap:wrap}
+ #summary{margin-top:16px}
+ .mast h1{margin-bottom:0}
+ .badge{padding:8px 0}
+}
+.badge{position:relative}
+.stamp{display:flex;flex:none;padding:0;background:none;color:inherit;cursor:default;border-radius:50%}
+.stamp:focus-visible{outline:1px dashed #904329;outline-offset:2px}
+.badge [role=tooltip]{
+  position:absolute;bottom:calc(100% - 3px);left:0;z-index:3;
+  width:max-content;max-width:min(100%,340px);padding:11px 15px;
+  background:#23483e;color:#fff3d8;border-radius:6px;box-shadow:0 4px 12px #35241229;
+  font:15px/1.4 Georgia;pointer-events:none;visibility:hidden;
+}
+.badge [role=tooltip]::after{content:'';position:absolute;top:100%;left:18px;border:7px solid transparent;border-top-color:#23483e}
+.badge:not(.dismissed) .stamp:is(:hover,:focus-visible) ~ [role=tooltip]{visibility:visible}

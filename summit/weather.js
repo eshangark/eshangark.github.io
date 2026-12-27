@@ -1,8 +1,14 @@
 // A short first event, then long stretches of calm between showers.
 const weatherStart = performance.now()/1000;
+const witnessed=new Set();
 function weather(t) {
  if(still.matches)return;
  const phase=(t-weatherStart+48-4)%48;
+ const event=snow?'whiteout':'wish';
+ if(!document.hidden && !lens && phase>2 && phase<8 && !witnessed.has(event)){
+  witnessed.add(event);
+  window.dispatchEvent(new CustomEvent('summit-weather',{detail:event}))
+ }
  c.save();
  if(snow){
   const gust=phase<11?sin(Math.PI*phase/11)**2:0;

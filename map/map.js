@@ -84,7 +84,7 @@ function refresh(){
  let count=0;
  for(const {row,pin,name,id} of rows){
   let done=false;
-  try{done=localStorage.getItem('trail-visited-'+id)==='1'}catch{}
+  try{done=Boolean(localStorage.getItem('trail-visited-'+id))}catch{}
   if(done)count++;
   for(const item of [row,pin]){
    item.classList.toggle('visited',done);
