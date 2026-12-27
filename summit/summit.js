@@ -196,9 +196,7 @@ function draw(now){
  S=Math.max(H/800,W/4800);
  panorama(t,600+angle+(lens?pan:0),lens?level:400,S*(lens?zoom:1));
  if(!lens)foreground(t,(now-pose)/1000);
- if(snow&&!still.matches){
-  for(let i=0;i<140;i++)dot((W*(.5+.5*sin(i*321))+15*sin(i+t*.6)),(i*123.45+t*(11+i%20))%H,.8+i%3*.6,'#ffffffab')
- }
+ weather(t);
  if(lens){
   const r=Math.min(W*.46,H*.365);
   c.beginPath();c.rect(0,0,W,H);c.arc(W/2,H/2,r,0,tau);c.fillStyle='#091321f7';c.fill('evenodd');
@@ -228,11 +226,19 @@ $('#camera').onclick=()=>{
  c.save();c.beginPath();c.rect(40,40,1720,980);c.clip();
  c.translate(40,40);
  const now=performance.now(),t=still.matches?1.65:now/1000;
- panorama(t,600+angle,400,S);foreground(t,(now-pose)/1000,true);
+ panorama(t,600+angle,400,S);foreground(t,(now-pose)/1000,true);weather(t);
  c.restore();[W,H,S]=old;
  text('Above the Clouds',900,1100,'italic 64px Georgia',ink);
  text('HIDDEN SUMMIT    ·    11,916 FT    ·    '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase(),900,1158,'24px Georgia',wood);
- c=ctx;$('#save').href=card.toDataURL();dialog.showModal()
+ const site='https://eshangark.github.io/';
+ text('Eshan Garkhedkar',1535,1100,'italic 38px Georgia','#485360');
+ text('eshangark.github.io',1535,1145,'26px Georgia','#765c48');
+ c=ctx;
+ $('#png').href=card.toDataURL();
+ const pdf=URL.createObjectURL(postcardPDF(card,site));
+ $('#save').href=pdf;
+ dialog.onclose=()=>URL.revokeObjectURL(pdf);
+ dialog.showModal()
 };
 function setLens(on){
  lens=on;

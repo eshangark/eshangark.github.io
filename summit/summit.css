@@ -35,3 +35,4 @@ dialog::backdrop{background:#071122ac;backdrop-filter:blur(5px)}
 #save{display:inline-block;background:#24384b;color:white;padding:12px 22px;border-radius:30px}
 @media(max-width:600px){section p{font-size:13px}h1{font-size:10vw}header{padding-top:12px}#objects>:hover:after{display:none}}
 @media(max-height:560px){section{top:11%}h1{font-size:35px;margin:6px 0}header{padding-top:5px}}
+#png{display:inline-block;padding:12px;color:#445568;text-decoration:underline;text-underline-offset:4px}
