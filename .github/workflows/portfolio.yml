@@ -20,7 +20,7 @@ jobs:
         run: python3 .github/checks/links.py --external
   browser:
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
