@@ -13,12 +13,25 @@ const baseURL = 'http://127.0.0.1:4173';
     await page.goto('/');
     for (const width of [320,390,521,768,1440]) {
       await page.setViewportSize({width,height:820});
+      // The landscape updates its full-width layers in a ResizeObserver.
+      await page.waitForFunction(w => {
+        const root = document.documentElement;
+        return innerWidth === w && root.style.getPropertyValue('--scene-width') === root.clientWidth+'px';
+      }, width);
       for (const theme of ['snow','dark']) {
         await page.locator('[data-theme-choice="'+theme+'"]').click();
         for (const section of ['projects','experience','education','resume','contact','about']) {
           await page.locator('.navigation a[href="#'+section+'"]').press('Enter');
           await page.locator('#'+section).waitFor({state:'visible'});
-          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),section+' overflow at '+width);
+          const overflow = await page.evaluate(() => {
+            const total = document.documentElement.scrollWidth;
+            if (total <= innerWidth + 1) return null;
+            const edges = [...document.querySelectorAll('body *')]
+              .map(el => [el.localName, el.id, el.getAttribute('class'), Math.round(el.getBoundingClientRect().right)])
+              .filter(row => row[3] > innerWidth + 1).slice(0, 12);
+            return {total, edges};
+          });
+          assert(!overflow, theme+' '+section+' overflow at '+width+' '+JSON.stringify(overflow));
         }
       }
     }
