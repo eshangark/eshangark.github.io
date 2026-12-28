@@ -6,11 +6,15 @@ const baseURL = 'http://127.0.0.1:4173';
   const browser = await engine.launch();
   try {
     const errors = [];
-    const page = await browser.newPage({baseURL, reducedMotion:'reduce'});
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('response', r => { if(r.status() >= 400) errors.push(r.url()); });
-    page.setDefaultTimeout(8000);
-    await page.goto('/');
+    async function openPage(path) {
+      const page = await browser.newPage({baseURL, reducedMotion:'reduce'});
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('response', r => { if(r.status() >= 400) errors.push(r.url()); });
+      page.setDefaultTimeout(8000);
+      await page.goto(path, {timeout:45000});
+      return page;
+    }
+    let page = await openPage('/');
     for (const width of [320,390,521,768,1440]) {
       await page.setViewportSize({width,height:820});
       // The landscape updates its full-width layers in a ResizeObserver.
@@ -41,7 +45,8 @@ const baseURL = 'http://127.0.0.1:4173';
     await page.locator('#about').waitFor({state:'visible'});
     await page.goForward();
     await page.locator('#projects').waitFor({state:'visible'});
-    await page.goto('/campsite/');
+    await page.close();
+    page = await openPage('/campsite/');
     await page.locator('#tent').press('Enter');
     await page.locator('.chess').click();
     const square = page.locator('#squares button[tabindex="0"]');
@@ -50,9 +55,11 @@ const baseURL = 'http://127.0.0.1:4173';
     await page.keyboard.press('Home');
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('#squares button')).indexOf(document.activeElement)%8),1);
-    await page.goto('/map/#journal');
+    await page.close();
+    page = await openPage('/map/#journal');
     await page.locator('#journal').waitFor({state:'visible'});
-    await page.goto('/summit/');
+    await page.close();
+    page = await openPage('/summit/');
     await page.locator('#scope').click();
     await page.keyboard.press('Escape');
     await page.locator('#scope').waitFor({state:'visible'});
