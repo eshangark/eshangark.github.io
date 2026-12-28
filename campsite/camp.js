@@ -10,6 +10,12 @@ for(const control of document.querySelectorAll('[role=button]')){
     }
   };
 }
+function syncFireMotion(){
+  const illustration=$('.room > svg');
+  if(reduced.matches)illustration.pauseAnimations?.();
+  else illustration.unpauseAnimations?.();
+}
+reduced.addEventListener('change',syncFireMotion);
 function fitLaptop(){
   const screen = $('.screen');
   // The embedded site always uses the same 1280 × 800 laptop viewport.
@@ -19,6 +25,7 @@ function fitLaptop(){
 new ResizeObserver(fitLaptop).observe($('.screen'));
 $('#tent').onclick = () => {
   room.showModal();
+  syncFireMotion();
   // Request fresh homepage HTML on first entry, then preserve laptop navigation.
   if(!frame.hasAttribute('src')) frame.src='/?laptop='+Date.now();
   fitLaptop();
@@ -29,6 +36,8 @@ function zoom(open){
   frame.tabIndex=open?0:-1;
   laptop.hidden=open;
   $('.sleep').tabIndex=open?-1:0;
+  $('.lantern').hidden=open;
+  frame.setAttribute('aria-hidden',String(!open));
   fitLaptop();
   (open?back:laptop).focus();
 }

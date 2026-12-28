@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 .header-note{color:var(--muted)}.edition{text-transform:uppercase}
 .header-controls{display:flex;align-items:center;gap:24px;justify-self:end}
 .theme-switch{display:flex;align-items:center;gap:2px}
-.scene-choice{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:var(--muted);opacity:.48;cursor:pointer;transition:opacity .18s}
+.scene-choice{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:var(--muted);opacity:.68;cursor:pointer;transition:opacity .18s}
 .scene-choice svg{width:18px;height:18px;transition:transform .16s ease-out}
 .scene-choice:active svg{transform:scale(.86)}
 .scene-choice[aria-pressed="true"],.scene-choice:hover{color:var(--ink);opacity:1}
@@ -520,3 +520,12 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 .powder-cap{position:absolute;top:0;left:0;pointer-events:none;display:none;filter:drop-shadow(0 1px 1px #46799d80)}
 .portrait .powder-cap{top:-16px}
 [data-theme="snow"]:not(.opening) .powder-cap{display:block}
+
+.panel:focus{outline:none}
+.panel:focus-visible h2{outline:2px solid var(--accent);outline-offset:4px}
+.scene-choice:focus-visible{opacity:1}
+[data-theme="snow"] .hero .eyebrow,[data-theme="snow"] .hero-bio{color:#182f49}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .social-links svg,.constellations a svg,.peak-link svg,.tiny-tent{transition:none}
+}

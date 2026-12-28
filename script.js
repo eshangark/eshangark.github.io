@@ -140,16 +140,20 @@
       if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
       renderSection();
       const fromSky = link.closest('.constellations');
-      if (fromSky) {
+      const fromHeader = link.closest('.header-links');
+      const fromPanel = link.closest('.panel');
+      if (fromSky || fromHeader || fromPanel) {
         const panel = document.getElementById(link.hash.slice(1));
         panel.tabIndex = -1;
         panel.focus({ preventScroll: true });
+      }
+      if (fromSky) {
         // Leave the last strip of forest visible above the section navigation.
         window.scrollBy({
           top: sectionLayout.getBoundingClientRect().top - 60,
           behavior: reducedMotion.matches ? 'instant' : 'smooth'
         });
-      } else if (link.closest('.header-links') ||
+      } else if (fromHeader || fromPanel ||
           (link.closest('.navigation') && window.scrollY > sectionLayout.offsetTop)) {
         sectionLayout.scrollIntoView({
           behavior: reducedMotion.matches ? 'instant' : 'smooth',

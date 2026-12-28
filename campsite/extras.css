@@ -39,3 +39,8 @@
 #squares button.dark::before,#squares button.dark::after{color:#ffe3b0}
 #squares button[data-file]::after{content:attr(data-file);bottom:1px;right:2px}
 #squares button[data-rank]::before{content:attr(data-rank);top:1px;left:2px}
+#squares button:focus-visible{outline:3px solid #142f43;outline-offset:-4px;box-shadow:inset 0 0 0 6px #fff8d2}
+.room button:focus-visible,dialog .back:focus-visible{outline:2px solid #fff3c8;outline-offset:3px;box-shadow:0 0 0 6px #302028}
+@media(prefers-reduced-motion:reduce){
+  #head,#arm,#stick,.art [role=button],.moon{transition:none}
+}

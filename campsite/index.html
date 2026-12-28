@@ -24,6 +24,9 @@
 </script>
 <link rel="stylesheet" href="winter.css">
 <title>Off the Beaten Path · Eshan Garkhedkar</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <script defer src="/tab-away.js"></script>
 <script defer src="/offline-register.js"></script>
 <style>
@@ -63,7 +66,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 </style>
 <link rel="stylesheet" href="camp.css?v=5">
 <script defer src="/map/visits.js?v=2" data-place="campsite"></script>
-<link rel="stylesheet" href="extras.css?v=2">
+<link rel="stylesheet" href="extras.css?v=3">
 </head>
 <body>
 <main>
@@ -288,7 +291,7 @@ button.onclick=()=>{
 <button class="chess" aria-label="Play the daily chess puzzle" title="Daily chess puzzle"><span>♟</span><span>♜</span><span>♚</span></button>
 <button class="lantern" aria-label="Show shadow puppets" title="Shadow puppets"></button>
 <button class="computer" aria-label="Open laptop"></button>
-<div class="screen"><iframe title="Portfolio on the laptop" tabindex="-1"></iframe></div>
+<div class="screen"><iframe aria-hidden="true" title="Portfolio on the laptop" tabindex="-1"></iframe></div>
 <svg class="deck" viewBox="313 585 374 49" aria-hidden="true"><use href="#keyboard"/></svg>
 </div>
 </dialog>
@@ -330,7 +333,7 @@ button.onclick=()=>{
 </svg>
 </button>
 </dialog>
-<script src="camp.js?v=5"></script>
+<script src="camp.js?v=6"></script>
 <dialog id="souvenir" aria-label="Campsite postcard">
 <button aria-label="Close postcard">×</button>
 <canvas width="1800" height="1200"></canvas>
@@ -344,7 +347,7 @@ button.onclick=()=>{
 <button class="leave" aria-label="Close chessboard">×</button>
 <small>Daily chess · <time></time></small>
 <h2 id="puzzle-title">Mate in one</h2>
-<div id="squares"></div>
+<div id="squares" role="group" aria-label="Chessboard. Use arrow keys to move and Enter or Space to select."></div>
 <p role="status">White to move. Choose a piece.</p>
 <button id="reset">Reset board</button>
 </dialog>
@@ -353,6 +356,6 @@ button.onclick=()=>{
 <figure><img alt=""><figcaption></figcaption></figure>
 </dialog>
 <script src="mates.js"></script>
-<script src="extras.js?v=2"></script>
+<script src="extras.js?v=3"></script>
 </body>
 </html>

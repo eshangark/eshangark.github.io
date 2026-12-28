@@ -101,7 +101,9 @@
         cell.setAttribute('aria-label',label(square)+(piece?(white?' white ':' black ')+names[type]:''));
         if(rank===1)cell.dataset.file=file;
         if(file===(black?'h':'a'))cell.dataset.rank=label(square)[1];
+        cell.tabIndex=-1;
         cell.onclick=()=>{
+          makeCurrent(cell);
           if(solved)return;
           if(friendly){
             selected?.cell.removeAttribute('aria-pressed');
@@ -127,6 +129,31 @@
         grid.append(cell);
       }
     }
+    // One Tab stop for the board. Arrows follow the visual orientation for either color.
+    const cells=Array.from(grid.children);
+    let current=cells.find(cell=>cell.textContent && cell.classList.contains('white')!==black);
+    current.tabIndex=0;
+    function makeCurrent(cell){
+      current.tabIndex=-1;
+      current=cell;
+      current.tabIndex=0;
+    }
+    grid.onkeydown=event=>{
+      const i=cells.indexOf(event.target);
+      if(i<0)return;
+      const dest={
+        ArrowLeft:i%8?i-1:i, ArrowRight:i%8<7?i+1:i,
+        ArrowUp:i-8, ArrowDown:i+8,
+        Home:i-i%8, End:i-i%8+7
+      }[event.key];
+      if(dest===undefined)return;
+      event.preventDefault();
+      if(cells[dest]){
+        makeCurrent(cells[dest]);
+        current.focus();
+      }
+    };
+    if(replay)current.focus();
     refresh=setTimeout(()=>board(),new Date(y,m,d+1)-now+100);
   }
   $('.chess').onclick=()=>{board();puzzle.showModal()};

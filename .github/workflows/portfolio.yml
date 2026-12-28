@@ -1,0 +1,40 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '21 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: git ls-files -z '*.js' '*.cjs' | xargs -0 -n1 node --check
+      - run: python3 .github/checks/links.py
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 .github/checks/links.py --external
+  browser:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix .github/checks --no-save --ignore-scripts playwright@1.56.1
+          .github/checks/node_modules/.bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 &
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:4173/ >/dev/null
+          node .github/checks/browser.cjs ${{ matrix.engine }}

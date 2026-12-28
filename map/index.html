@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Explorer’s Map · Eshan Garkhedkar</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <script defer src="/tab-away.js"></script>
 <script defer src="/offline-register.js"></script>
 <link rel="stylesheet" href="map.css?v=6">
@@ -24,7 +27,7 @@
 <section>
 <small>Trail guide &nbsp; / &nbsp; No. 01</small>
 <h1>Explorer’s <em>Map</em></h1>
-<div class="progress"><output></output><meter min="0" max="8"></meter></div>
+<div class="progress"><output></output><meter aria-label="Destinations visited" min="0" max="8"></meter></div>
 <nav aria-label="Portfolio sections"></nav>
 <h2>Hidden trails</h2>
 <nav aria-label="Easter eggs"></nav>
@@ -35,7 +38,7 @@
 <div class="mast"><div><small>Trail guide &nbsp; / &nbsp; No. 02</small>
 <h1>Explorer’s <em>Journal</em></h1></div>
 <a href="#front">← Back to map</a></div>
-<div id="summary"><output></output><meter max="20"></meter></div>
+<div id="summary"><output></output><meter aria-label="Achievements earned" max="20"></meter></div>
 <section id="finale" hidden>
 <canvas aria-hidden="true"></canvas>
 <div><small>20 / 20 &nbsp; · &nbsp; Trail complete</small>
@@ -49,7 +52,7 @@
 <button id="reward" disabled>View postcard ↗</button></footer>
 <p>Progress stays in this browser.</p>
 </article>
-<dialog><button id="close" aria-label="Close">×</button>
+<dialog aria-label="Full Circle postcard"><button id="close" aria-label="Close">×</button>
 <canvas id="rewardArt" width="1800" height="1200"></canvas>
 <a download="full-circle.pdf">Save postcard · PDF ↓</a>
 <a download="full-circle.png">PNG ↓</a></dialog>
