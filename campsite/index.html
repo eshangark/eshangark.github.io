@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="winter.css">
 <title>Off the Beaten Path · Eshan Garkhedkar</title>
 <script defer src="/tab-away.js"></script>
+<script defer src="/offline-register.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101b25;color:#fdf2de;font:16px/1.6 Arial,sans-serif}
@@ -60,7 +61,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 }
 @media(max-width:600px){.scene:before{inset-inline:-45%}header{padding-top:15px}p{font-size:15px}.moon{left:79%}.art{width:690px}h1{max-width:10ch}}
 </style>
-<link rel="stylesheet" href="camp.css?v=4">
+<link rel="stylesheet" href="camp.css?v=5">
 <script defer src="/map/visits.js?v=2" data-place="campsite"></script>
 </head>
 <body>
@@ -214,6 +215,32 @@ button.onclick=()=>{
 <path d="M750 525Q830 498 931 519M742 576Q803 552 934 570M742 632Q831 598 934 626M740 687Q816 659 935 680" fill="none" stroke="#233544" stroke-width="7"/>
 <path d="M741 510V840" stroke="#e3914c" stroke-width="4"/>
 </g>
+<!-- Lantern projection on the canvas wall -->
+<g id="puppets" transform="translate(230 198)" fill="#311925">
+<ellipse rx="137" ry="135" fill="url(#shine)" opacity=".72"/>
+<g data-animal="rabbit">
+<ellipse cx="-10" cy="26" rx="37" ry="34"/>
+<circle cx="-46" cy="39" r="12"/>
+<ellipse cx="4" cy="55" rx="40" ry="7"/>
+<g class="nod">
+<path fill-rule="evenodd" d="M-3 6Q-12-27 14-30Q36-35 44-14Q62-5 45 2Q39 9 24 9L20 25H-6ZM32-16a3 3 0 1 0 .01 0Z"/>
+<ellipse cx="3" cy="-43" rx="8" ry="34" transform="rotate(-30 3 -43)"/>
+<ellipse cx="18" cy="-50" rx="8" ry="31" transform="rotate(6 18 -50)"/>
+</g></g>
+<g data-animal="owl">
+<path d="M-70 53Q-12 43 70 59L63 63Q0 53-69 59Z"/>
+<path d="M-32 3Q-44 55 0 57Q44 55 32 3Q0 13-32 3Z"/>
+<g class="nod">
+<path fill-rule="evenodd" d="M-41-62L-19-46Q0-51 19-46L41-62 38-26Q44 12 0 16Q-44 12-38-26ZM-31-19a15 15 0 1 0 30 0a15 15 0 1 0-30 0M1-19a15 15 0 1 0 30 0a15 15 0 1 0-30 0M-5-5H5L0 3Z"/>
+<circle cx="-14" cy="-18" r="7"/><circle cx="14" cy="-18" r="7"/>
+</g></g>
+<g data-animal="fox">
+<path class="tail" d="M-6 56Q-77 68-71-12Q-64 2-44 8Q-23 12-6 56Z"/>
+<path d="M-28 56Q-40 35-17 8L0-19 25 0 22 48Q41 49 35 57Z"/>
+<g class="nod">
+<path fill-rule="evenodd" d="M-17-16L-29-62L1-43 19-47 37-66 36-36 48-22 66-17 54-7 22 1 11 16-20 2-31-12ZM32-27l10 4-10 2Z"/>
+</g></g>
+</g>
 <!-- lantern and journals -->
 <g transform="translate(226 458)">
 <ellipse cy="21" rx="114" ry="20" fill="#271a21"/>
@@ -251,6 +278,7 @@ button.onclick=()=>{
 <circle cx="114" cy="27" r="6" fill="#aa4525"/>
 <path d="M116 61l7-21 8 17-8-3Z" fill="#3a4e48"/>
 </svg></a>
+<button class="lantern" aria-label="Show shadow puppets" title="Shadow puppets"></button>
 <button class="computer" aria-label="Open laptop"></button>
 <div class="screen"><iframe title="Portfolio on the laptop" tabindex="-1"></iframe></div>
 <svg class="deck" viewBox="313 585 374 49" aria-hidden="true"><use href="#keyboard"/></svg>
@@ -294,7 +322,7 @@ button.onclick=()=>{
 </svg>
 </button>
 </dialog>
-<script src="camp.js?v=3"></script>
+<script src="camp.js?v=4"></script>
 <dialog id="souvenir" aria-label="Campsite postcard">
 <button aria-label="Close postcard">×</button>
 <canvas width="1800" height="1200"></canvas>

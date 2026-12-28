@@ -48,3 +48,17 @@ iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
 #souvenir canvas{display:block;width:100%;margin-bottom:18px}
 #souvenir a{display:inline-block;padding:12px}
 #souvenir a:first-of-type{background:#24384b;color:#fff;padding:12px 20px;border-radius:30px}
+.room .lantern{left:18%;top:42%;width:9%;height:25%;border-radius:40%}
+.room .lantern:hover,.room .lantern:focus-visible{background:radial-gradient(#fff9bf45,transparent 71%)}
+.room .lantern:focus-visible{outline:2px dashed #ffdf97}
+.zoom .lantern,.zoom #puppets,#puppets:not(.lit),#puppets [data-animal]:not(.cast){display:none}
+#puppets{pointer-events:none}
+#puppets .cast{opacity:.87;filter:blur(1.1px)}
+@media(prefers-reduced-motion:no-preference){
+ #puppets .cast{animation:project .34s ease-out}
+ #puppets .nod{animation:tilt 3.6s ease-in-out infinite}
+ #puppets .tail{transform-origin:-10px 53px;animation:swish 2.5s ease-in-out infinite}
+ @keyframes project{from{opacity:0;transform:translateY(24px) scale(.78)}}
+ @keyframes tilt{0%,100%{transform:rotate(-4deg)}45%,65%{transform:rotate(8deg)}}
+ @keyframes swish{50%{transform:rotate(-13deg)}}
+}

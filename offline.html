@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#152337">
+<title>Signal lost · Eshan Garkhedkar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff4df;background:#182637;font:16px/1.55 Arial,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 82%,#ffc18188,transparent 35%),linear-gradient(#112034,#354563 44%,#bb827e 73%,#192738)}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 7%;padding:22px 0;border-bottom:1px solid #ffecc72b}
+header span{letter-spacing:.22em;font-size:10px;text-transform:uppercase}
+a{font:37px/1 Georgia;letter-spacing:-3px;color:inherit;text-decoration:none}
+section{text-align:center;padding:30px 18px 15px;margin:auto 0}
+.signal{width:80px;color:#ffda98;filter:drop-shadow(0 0 13px #ffbd6277)}
+h1{font:normal clamp(40px,5.3vw,76px)/1.05 Georgia;letter-spacing:-.05em;margin:18px auto;text-wrap:balance}
+em{color:#ffdda5}
+p{margin:0 auto 24px;text-wrap:balance}
+button{background:#ffebc8;color:#1a293e;border:0;font:17px Georgia;border-radius:30px;padding:13px 25px;cursor:pointer}
+button:hover{background:white}
+.land{position:relative;height:clamp(200px,36svh,520px);overflow:hidden}
+.land svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:max(100%,810px)}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/" aria-label="Eshan Garkhedkar home">eg.</a><span>Offline</span></header>
+<section>
+<svg class="signal" viewBox="0 0 90 66" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+<path d="M7 21Q21 9 37 8M49 8Q69 9 83 21M18 33Q33 21 49 24M62 27L72 33M30 44Q45 33 60 44M19 3L73 60"/>
+<circle cx="45" cy="56" r="3" fill="currentColor"/></svg>
+<h1>Looks like we’ve <em>lost signal.</em></h1>
+<p>Reconnect to pick up where you left off.</p>
+<button type="button">Try again ↻</button>
+</section>
+<div class="land" aria-hidden="true">
+<svg viewBox="0 0 1000 260" preserveAspectRatio="none">
+<path fill="#525575" d="M0 132L142 62 245 106 388 28 445 64 617 4 707 68 827 36 1000 130V260H0Z"/>
+<path fill="#f4d7c8" opacity=".57" d="M320 66L388 28 430 55 392 41 402 57 379 40ZM493 48L617 4 693 58 633 26 651 46 611 17 568 46 588 24Z"/>
+<path fill="#32415b" d="M0 83L235 138 311 95 480 150 724 69 805 115 1000 61V260H0Z"/>
+</svg>
+<svg class="trail" viewBox="0 0 1000 260" preserveAspectRatio="none">
+<defs>
+<path id="pine" d="M0 0L-6 16 -3 15 -12 28 -6 26 -16 43 -9 41 -20 60 -4 57 -3 71 3 71 3 57 21 60 10 42 16 44 7 26 12 28 4 14 7 15Z"/>
+</defs>
+<g fill="#182637">
+<path d="M0 126Q131 157 210 172T395 185Q467 189 524 211T708 188L1000 100V260H0Z"/>
+<use href="#pine" transform="translate(100 56) scale(1.8)"/><use href="#pine" transform="translate(158 109) scale(1.2)"/>
+<use href="#pine" transform="translate(221 128) scale(.8)"/><use href="#pine" transform="translate(719 136) scale(.85)"/>
+<use href="#pine" transform="translate(780 94) scale(1.25)"/><use href="#pine" transform="translate(834 112)"/>
+<use href="#pine" transform="translate(865 34) scale(1.8)"/>
+<g transform="translate(414 188) rotate(3)">
+<circle cx="1" cy="-52" r="6"/><path d="M-7-53L-4-59 4-59 7-54 12-53 10-51H-8ZM-5-47Q1-49 6-43L8-24 -6-23Z"/>
+<rect x="-16" y="-46" width="10" height="21" rx="4"/>
+<g fill="none" stroke="currentColor" color="#182637" stroke-linecap="round" stroke-width="5"><path d="M-2-24L-6-9 -11 0H-6M3-24L10-14 11 0H16M3-42L12-32 20-37"/><path stroke-width="2" d="M21-41L25 2"/></g>
+<path fill="#f1ae68" d="M-15-41h8v3h-8zM-6-48h12l-1 3h-12z"/>
+</g>
+<g transform="translate(524 212) rotate(-5)"><path d="M-2 0V-70H2V0ZM-17-66H24L32-60 24-54H-17ZM19-50H-22L-29-44 -22-38H19Z"/><path fill="none" stroke="#eec893" stroke-width="1.5" d="M9-60H22M19-63L22-60 19-57M-6-44H-19M-16-47L-19-44 -16-41"/></g>
+</g>
+<path d="M240 260Q255 210 412 194M545 219Q570 227 599 242" fill="none" stroke="#ffcc93" opacity=".48" stroke-width="1.6" stroke-dasharray="4 6"/>
+</svg>
+</div>
+</main>
+<script>
+document.querySelector('button').onclick = () => {
+  if (location.pathname === '/offline.html') location.replace('/');
+  else location.reload();
+};
+</script>
+</body>
+</html>

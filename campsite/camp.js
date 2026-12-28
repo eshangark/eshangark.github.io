@@ -101,3 +101,19 @@ view.onclick=()=>{
 };
 $('#roast .back').onclick=()=>roast.close();
 roast.onclose=clearRoast;
+
+const lantern = $('.lantern'), puppets = $('#puppets');
+const animals = [...puppets.querySelectorAll('[data-animal]')];
+let shadow = -1;
+function showShadow(index) {
+  shadow = index;
+  puppets.classList.toggle('lit', index >= 0);
+  animals.forEach((animal,i) => animal.classList.toggle('cast', i === index));
+  const label = index < 0 ? 'Show shadow puppets' :
+    'Shadow puppet: ' + animals[index].dataset.animal +
+    (index === animals.length - 1 ? '. Clear shadows' : '. Next shadow');
+  lantern.setAttribute('aria-label', label);
+  lantern.title = label;
+}
+lantern.onclick = () => showShadow(shadow === animals.length - 1 ? -1 : shadow + 1);
+room.addEventListener('close', () => showShadow(-1));
