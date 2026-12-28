@@ -238,7 +238,8 @@ $('#camera').onclick=()=>{
  const pdf=URL.createObjectURL(postcardPDF(card,site));
  $('#save').href=pdf;
  dialog.onclose=()=>URL.revokeObjectURL(pdf);
- dialog.showModal()
+ dialog.showModal();
+ keepPrint('summit',card)
 };
 function setLens(on){
  lens=on;

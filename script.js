@@ -158,6 +158,13 @@
       }
     });
   }
+  document.querySelector('.wordmark').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.href !== event.currentTarget.href) history.pushState(null, '', '/');
+    renderSection();
+    window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
+  });
   window.addEventListener('popstate', renderSection);
   window.addEventListener('hashchange', renderSection);
   renderSection();
@@ -189,6 +196,12 @@
   }
   window.addEventListener('storage', event => {
     if (event.key === 'portfolio-theme' || event.key === null) setTheme(event.newValue);
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      try { setTheme(localStorage.getItem('portfolio-theme')); } catch {}
+    }
   });
 
   // Introduce the shortcuts once per tab, after the name has landed.

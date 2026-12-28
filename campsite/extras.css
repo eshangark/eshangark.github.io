@@ -1,0 +1,41 @@
+.room .sleep{cursor:pointer;pointer-events:visiblePainted}
+.sleep:is(:hover,:focus-visible){filter:brightness(1.16) drop-shadow(0 0 6px #ffd89666)}
+.zoom .sleep{pointer-events:none}
+.room .chess{left:63%;top:86%;width:11%;aspect-ratio:1;transform:rotate(10deg) skew(-16deg) scaleY(.68);background:repeating-conic-gradient(#613b30 0 25%,#edbd7d 0 50%) 0 0/25% 25%;border:4px solid #915738;box-shadow:1px 6px #543027,3px 11px 6px #140d1980;color:#221927;font:clamp(10px,1.9vw,24px) Georgia}
+.chess span{position:absolute;transform:skew(16deg) scaleY(1.6);text-shadow:1px 1px #efa}
+.chess span:first-child{left:42%;top:12%}
+.chess span:nth-child(2){left:23%;top:53%;color:#fff0c8;text-shadow:1px 1px 2px #251423}
+.chess span:last-child{left:60%;top:-10%}
+.chess:hover,.prints button:hover{filter:brightness(1.2)}
+.zoom :is(.chess,.prints),.prints[hidden],.prints button[hidden]{display:none}
+.prints{position:absolute;left:65%;top:15%;width:21%;z-index:2}
+.room .prints button{top:63%;left:9%;background:#fceacc;width:38%;aspect-ratio:1/1.1;padding:3% 3% 8%;rotate:8deg;box-shadow:2px 5px 6px #28142c66}
+.room .prints button+button{left:55%;rotate:-7deg}
+.prints button:before{content:'';position:absolute;left:47%;top:-12%;width:9%;height:21%;background:#b57543;box-shadow:1px 1px 2px #552f21}
+.prints img{width:100%;height:100%;object-fit:cover;display:block}
+#album,#puzzle{width:min(90vw,450px);height:fit-content;max-height:94dvh;overflow:auto;display:none;background:#fff2d6;color:#3d2823;padding:24px;text-align:center;border-radius:5px;box-shadow:0 20px 90px #170c13aa}
+#album[open],#puzzle[open]{display:block}
+:is(#album,#puzzle)::backdrop{background:#160e19bd}
+#album{width:min(90vw,740px);padding:38px 18px 16px}
+#album figure{margin:0;font:italic 24px Georgia}
+#album img{width:100%;max-height:65dvh;object-fit:contain;margin-bottom:12px}
+#puzzle small{font:10px Arial;letter-spacing:.22em;text-transform:uppercase;color:#9a472a}
+#puzzle h2{font:italic 32px Georgia;margin:8px 0 18px}
+#puzzle p{color:#3d2823;font:16px Georgia;margin:16px auto 9px}
+#puzzle button,#album button{position:static;translate:none;padding:0;border:none;border-radius:0;background:none;color:inherit}
+:is(#album,#puzzle) button.leave{position:absolute;inset:4px 10px auto auto;font-size:25px}
+#puzzle #reset{text-decoration:underline;text-underline-offset:4px;color:#8c482c;padding:6px}
+#squares{width:min(100%,54dvh);margin:auto;display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #593529;container-type:inline-size}
+#squares button{aspect-ratio:1;background:#efcb91;font:9cqw/1 Georgia,serif;display:grid;place-items:center;color:#241921}
+#squares button.dark{background:#a06142}
+#squares button.white{color:#fff9da;text-shadow:0 1px 3px #2b1820,0 0 2px #2b1820}
+#squares button:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:inset 0 0 0 3px #ffed76;background:#c59838}
+@media(max-width:480px){.prints{left:63%}}
+.eyelids{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column}
+.eyelids div{height:51%;flex:none;background:#0b0a10;transform-origin:top}
+.eyelids div+div{transform-origin:bottom;margin-top:-2vh}
+#squares button{position:relative;inset:auto}
+#squares button::before,#squares button::after{position:absolute;font:600 2.25cqw Arial;text-shadow:none;color:#794227}
+#squares button.dark::before,#squares button.dark::after{color:#ffe3b0}
+#squares button[data-file]::after{content:attr(data-file);bottom:1px;right:2px}
+#squares button[data-rank]::before{content:attr(data-rank);top:1px;left:2px}

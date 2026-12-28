@@ -1,0 +1,8 @@
+.wordmark{position:relative}
+.autograph{position:absolute;left:-4px;top:50%;translate:0 -50%;width:clamp(92px,16vw,156px);pointer-events:none;fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;visibility:hidden}
+.wordmark.signing,.wordmark.signing span{color:transparent}
+.signing .autograph{visibility:visible}
+@media(max-width:700px){.signing .autograph{top:50%;width:85px}}
+.shake-pine{display:none;position:absolute;translate:-50% -50%;width:48px;height:54px;z-index:3;cursor:pointer;border:0;background:transparent;transform:translateX(var(--forest-offset,0px))}
+[data-theme=snow]:not(.opening) .shake-pine{display:block}
+.shake-pine i{position:absolute;left:50%;top:60%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 3px #badcff;pointer-events:none}

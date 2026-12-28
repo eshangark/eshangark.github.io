@@ -105,10 +105,39 @@
     }
   }
 
+  const pine = scene.querySelector('.shake-pine');
+  let tilt = 0, powder = 1, shakeFrame;
+  pine.onclick = () => {
+    if (reducedMotion.matches) {
+      powder = powder ? 0 : 1;
+      paintScenery();
+      return;
+    }
+    cancelAnimationFrame(shakeFrame);
+    const start = performance.now();
+    for (let i=0; i<36; i++) {
+      const flake = document.createElement('i');
+      const x = Math.random()*32-16;
+      pine.append(flake);
+      flake.animate([
+        {transform:'translate('+x+'px,'+(-Math.random()*28)+'px)'},
+        {transform:'translate('+(x*2.5)+'px,34px)',opacity:0}
+      ],{duration:700+Math.random()*600,delay:Math.random()*240,fill:'both',easing:'ease-in'}).onfinish=()=>flake.remove();
+    }
+    function shake(now){
+      const t = (now-start)/1000;
+      tilt = .22*Math.sin(t*35)*Math.max(0,1-t/.7);
+      powder = Math.min(1,Math.max(0,(t-1.2)/2));
+      paintScenery();
+      if(t<3.2)shakeFrame=requestAnimationFrame(shake);
+    }
+    shake(start);
+  };
+
   function drawTree() {
     const x = width * .115, y = mountainTop + mountainHeight * .74;
     const scale = width > 520 ? 1 : .82;
-    context.save();context.translate(x, y);context.scale(scale, scale);
+    context.save();context.translate(x, y);context.rotate(tilt);context.scale(scale, scale);
     context.fillStyle = colors.tree;context.fillRect(-1.4, -39, 2.8, 42);
     const levels = [[-49, -29, 10], [-40, -18, 15], [-29, -5, 21]];
     for (const [top, bottom, span] of levels) {
@@ -118,6 +147,19 @@
       context.lineTo(2, bottom + 3);context.lineTo(span * .65, bottom);
       context.lineTo(span * .95, bottom + 1);context.lineTo(span * .4, bottom - 9);
       context.lineTo(span * .62, bottom - 7);context.closePath();context.fill();
+    }
+    if (isDay && powder) {
+      context.globalAlpha = powder;
+      context.strokeStyle = '#f5fdff';
+      context.lineWidth = 2.4;
+      context.lineCap = 'round';
+      for(const [top,bottom,span] of levels){
+        context.beginPath();
+        context.moveTo(-span*.63,bottom-6);
+        context.lineTo(0,top);
+        context.lineTo(span*.58,bottom-7);
+        context.stroke();
+      }
     }
     context.restore();
   }
@@ -244,6 +286,8 @@
     const land = landscape.getBoundingClientRect();
     mountainTop = land.top - bounds.top;
     mountainHeight = land.height;
+    pine.style.left = (origin - bounds.left + width * .115)+'px';
+    pine.style.top = (mountainTop + mountainHeight * .74 - 22)+'px';
     const relative = element => {
       const rect = element.getBoundingClientRect();
       return { left: rect.left - origin - 22, right: rect.right - origin + 22,

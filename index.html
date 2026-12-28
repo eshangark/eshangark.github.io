@@ -38,18 +38,23 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css?v=56">
-  <script src="script.js?v=32" defer></script>
+  <script src="script.js?v=34" defer></script>
   <script src="opening.js?v=12" defer></script>
-  <script src="landscape.js?v=19" defer></script>
+  <script src="landscape.js?v=20" defer></script>
 <script defer src="/map/visits.js?v=2" data-place=""></script>
 <script defer src="aurora.js"></script>
-<script defer src="snowcaps.js?v=3"></script>
+<script defer src="snowcaps.js?v=4"></script>
+<link rel="stylesheet" href="field.css">
+<script defer src="field.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="site-shell">
     <header class="header">
-      <a class="wordmark" href="#about" aria-label="Eshan Garkhedkar, home">eg<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="Eshan Garkhedkar, home">eg<span>.</span>
+        <svg class="autograph" viewBox="0 0 235 78" aria-hidden="true">
+          <path pathLength="1" d="M46 16C56-3 12 14 17 29Q20 35 35 30C-8 39 2 78 39 50Q49 42 54 33C37 60 68 42 49 57Q43 60 45 54Q68 48 84 14C92-6 73 18 61 56Q82 26 77 47T95 40C90 33 77 58 88 54L101 39Q88 69 115 39L109 55Q129 29 124 47T146 42M195 21C203-11 133 31 148 54Q163 69 188 34Q174 72 164 69Q151 59 208 38M201 54l1-1M25 71Q143 49 226 62"/>
+        </svg></a>
       <nav class="header-links" aria-label="Quick navigation">
         <a href="#projects">Projects</a>
         <a href="#resume">Resume</a>
@@ -109,6 +114,7 @@
         </div>
         <canvas class="scene-canvas"></canvas>
       </div>
+      <button class="shake-pine" aria-label="Shake snow off the pine"></button>
       <div class="scene-orb" aria-hidden="true">
         <span class="scene-art" data-lighting="dark"></span>
         <span class="scene-art" data-lighting="light"></span>

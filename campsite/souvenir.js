@@ -54,6 +54,7 @@
   c.fillStyle='#765c48';c.font='26px Georgia';c.fillText('eshangark.github.io',1535,1145);
   png.href=card.toDataURL();
   pdf.href=URL.createObjectURL(postcardPDF(card,'https://eshangark.github.io/'));
-  modal.showModal()
+  modal.showModal();
+ keepPrint('camp',card)
  };
 })();

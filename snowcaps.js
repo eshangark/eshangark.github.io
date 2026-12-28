@@ -93,6 +93,7 @@
     if(root.classList.contains('opening')||root.dataset.theme!=='snow')return;
     const cap=name.querySelector('canvas')||layer(name);
     const w=name.clientWidth,h=name.clientHeight;
+    if(!w || !h)return; // Hidden laptop or print layout
     const ctx=size(cap,w,h);
     const letters={},ridge={};
     const bounds=name.getBoundingClientRect();

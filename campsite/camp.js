@@ -28,6 +28,7 @@ function zoom(open){
   back.textContent=open?'← Back to the tent':'← Back outside';
   frame.tabIndex=open?0:-1;
   laptop.hidden=open;
+  $('.sleep').tabIndex=open?-1:0;
   fitLaptop();
   (open?back:laptop).focus();
 }

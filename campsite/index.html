@@ -63,6 +63,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 </style>
 <link rel="stylesheet" href="camp.css?v=5">
 <script defer src="/map/visits.js?v=2" data-place="campsite"></script>
+<link rel="stylesheet" href="extras.css?v=2">
 </head>
 <body>
 <main>
@@ -172,7 +173,7 @@ button.onclick=()=>{
 <dialog aria-label="Inside the tent">
 <button class="back">← Back outside</button>
 <div class="room">
-<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
+<svg role="group" aria-label="Tent interior" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
 <defs>
 <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101c38"/><stop offset=".62" stop-color="#556483"/><stop offset="1" stop-color="#ee9673"/></linearGradient>
 <radialGradient id="cloth" cx=".44" cy=".7" r=".53"><stop stop-color="#ffac45"/><stop offset=".32" stop-color="#be5b28"/><stop offset=".7" stop-color="#612a27"/><stop offset="1" stop-color="#281923"/></radialGradient>
@@ -207,7 +208,8 @@ button.onclick=()=>{
 <path fill="#2d2025" d="M-600 970L334 427H696L1500 970Z"/>
 <path stroke="#a36548" fill="none" stroke-width="4" d="M-80 700L345 430M60 700L367 430M1000 700L680 430M920 700L655 430"/>
 <!-- sleeping bag -->
-<g transform="rotate(18 813 550)">
+<g class="sleep" role="button" tabindex="0" aria-label="Sleep until the scene changes" transform="rotate(18 813 550)">
+<title>Climb into the sleeping bag</title>
 <rect x="735" y="404" width="245" height="510" rx="91" fill="#192733"/>
 <rect x="740" y="404" width="198" height="510" rx="82" fill="#365057"/>
 <rect x="757" y="420" width="166" height="94" rx="45" fill="#17212d"/>
@@ -278,6 +280,12 @@ button.onclick=()=>{
 <circle cx="114" cy="27" r="6" fill="#aa4525"/>
 <path d="M116 61l7-21 8 17-8-3Z" fill="#3a4e48"/>
 </svg></a>
+<div class="prints" hidden>
+  <svg viewBox="0 0 200 25" aria-hidden="true"><path d="M-20 0Q100 38 220 0" stroke="#563122" stroke-width="2" fill="none"/></svg>
+  <button data-place="camp" hidden><img alt="Campsite photo"></button>
+  <button data-place="summit" hidden><img alt="Summit photo"></button>
+</div>
+<button class="chess" aria-label="Play the daily chess puzzle" title="Daily chess puzzle"><span>♟</span><span>♜</span><span>♚</span></button>
 <button class="lantern" aria-label="Show shadow puppets" title="Shadow puppets"></button>
 <button class="computer" aria-label="Open laptop"></button>
 <div class="screen"><iframe title="Portfolio on the laptop" tabindex="-1"></iframe></div>
@@ -322,7 +330,7 @@ button.onclick=()=>{
 </svg>
 </button>
 </dialog>
-<script src="camp.js?v=4"></script>
+<script src="camp.js?v=5"></script>
 <dialog id="souvenir" aria-label="Campsite postcard">
 <button aria-label="Close postcard">×</button>
 <canvas width="1800" height="1200"></canvas>
@@ -330,6 +338,21 @@ button.onclick=()=>{
 <a download="off-the-beaten-path.png">PNG ↓</a>
 </dialog>
 <script src="/summit/postcard.js"></script>
-<script src="souvenir.js"></script>
+<script src="photos.js"></script>
+<script src="souvenir.js?v=2"></script>
+<dialog id="puzzle" aria-labelledby="puzzle-title">
+<button class="leave" aria-label="Close chessboard">×</button>
+<small>Daily chess · <time></time></small>
+<h2 id="puzzle-title">Mate in one</h2>
+<div id="squares"></div>
+<p role="status">White to move. Choose a piece.</p>
+<button id="reset">Reset board</button>
+</dialog>
+<dialog id="album" aria-label="Camp photos">
+<button class="leave" aria-label="Close photo">×</button>
+<figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+<script src="mates.js"></script>
+<script src="extras.js?v=2"></script>
 </body>
 </html>
