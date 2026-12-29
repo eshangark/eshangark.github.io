@@ -3,7 +3,10 @@
   const root = document.documentElement;
   if (!root.classList.contains('opening')) return;
   const heading = document.getElementById('name');
-  const original = heading.innerHTML;
+  // Keep the accessible heading intact while a temporary layer scrambles.
+  const overlay = document.createElement('span');
+  overlay.className = 'opening-scramble';
+  overlay.setAttribute('aria-hidden', 'true');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const animations = [];
   const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'resize'];
@@ -16,7 +19,7 @@
     cancelAnimationFrame(frame);
     clearTimeout(window.openingFallback);
     animations.forEach(animation => animation.cancel());
-    heading.innerHTML = original;
+    overlay.remove();
     root.classList.remove('opening', 'opening-play');
     skipEvents.forEach(type => window.removeEventListener(type, finish, true));
     reducedMotion.removeEventListener('change', finish);
@@ -33,7 +36,11 @@
       const centered = `translate(${x}px, ${y}px) scale(${scale})`;
       const letters = [];
       // Measure each original letter before replacing it so the scramble never reflows.
-      for (const word of heading.querySelectorAll('.name-part')) {
+      for (const child of [...heading.children]) {
+        if (child.matches('.name-part, br')) overlay.append(child.cloneNode(true));
+      }
+      heading.append(overlay);
+      for (const word of overlay.querySelectorAll('.name-part')) {
         const text = word.textContent;
         const node = word.firstChild;
         const range = document.createRange();
@@ -96,7 +103,7 @@
             if (!settled) allSettled = false;
           }
           lastTick = now;
-          if (allSettled) { heading.innerHTML = original; return; }
+          if (allSettled) { overlay.remove(); return; }
         }
         frame = requestAnimationFrame(scramble);
       }

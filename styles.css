@@ -79,7 +79,6 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
   mask-composite:intersect;
 }
 .scene-backdrop .scene-art{background:var(--sky-art) center / 100% 100% no-repeat}
-.opening .scene-backdrop{opacity:0}
 .night-landscape{
   position:relative;
   margin-inline:calc((100% - var(--scene-width,100%)) / 2);
@@ -93,7 +92,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 }
 .scene-art{position:absolute;inset:0;opacity:0;transition:opacity var(--scene-fade)}
 .scene-art[data-lighting="dark"]{
-  --sky-art:url("assets/night-pencil-sky.png");
+  --sky-art:url("assets/night-pencil-sky.webp");
   --summit-art:url("assets/mount-charleston-night.svg#summit-view");
   --forest-art:url("assets/mount-charleston-night.svg#forest-view");
   --orb-art:url("assets/night-pencil-moon.png");
@@ -101,7 +100,7 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
   --orb-rest:translate(-35%,60%) rotate(-14deg);
 }
 .scene-art[data-lighting="light"]{
-  --sky-art:url("assets/day-pencil-sky.png");
+  --sky-art:url("assets/day-pencil-sky.webp");
   --summit-art:url("assets/mount-charleston-day.svg#summit-view");
   --forest-art:url("assets/mount-charleston-day.svg#forest-view");
   --orb-art:url("assets/day-pencil-sun.png");
@@ -175,7 +174,6 @@ em{font-weight:400}h1 em{letter-spacing:-.07em;font-style:normal}.name-dot{color
 :root[data-theme="light"] .scene-cloud:nth-child(even){opacity:.65}
 :root[data-theme="light"] .fly-glow,:root[data-theme="light"] .fly-insect{opacity:0}
 :root[data-theme="light"] .fly-bird{opacity:1}
-.opening .scene-motion,.opening .scene-orb{opacity:0}
 .portrait figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
 .section-layout{display:grid;grid-template-columns:1fr 1.7fr;gap:12%;padding:28px 0 64px;scroll-margin-top:24px}
 .navigation{display:flex;flex-direction:column;align-self:start;position:relative}
@@ -206,10 +204,6 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 .footer-landscape::before{content:"";position:absolute;inset:0;background:var(--mountain-art) center / 100% 100% no-repeat;opacity:.72}
 
 .skip-link{position:fixed;top:-100px;left:20px;background:var(--ink);color:var(--paper);padding:12px;z-index:5}.skip-link:focus{top:20px}
-.opening .header,.opening .hero-copy>.eyebrow,.opening .hero-note,.opening .hero-bio,.opening .social-links a,.opening .portrait,.opening .night-landscape,.opening .section-layout,.opening footer{opacity:0;pointer-events:none}
-.opening:not(.opening-play) #name{visibility:hidden}
-#name{position:relative;transform-origin:center;z-index:1}
-.opening-char{display:inline-block;white-space:pre;letter-spacing:0;text-align:left}
 @media(min-width:1500px){.site-shell{padding:0 100px}}
 @media(max-width:760px){.site-shell{padding:0 6%}.header{padding:22px 0}.header-note{display:none}.hero{gap:6%;padding:48px 0}.hero h1{font-size:clamp(42px,8vw,64px)}.portrait figcaption{font-size:11px;line-height:1.4}.portrait figcaption span:first-child{display:none}.hero-note{font-size:16px;margin-top:20px}.section-layout{gap:8%;grid-template-columns:1fr 1.5fr}.navigation a{font-size:26px}.panel .eyebrow{font-size:13px}.placeholder-copy{font-size:17px}}
 @media(max-width:520px){.hero{grid-template-columns:1fr;padding:40px 0;gap:32px}.hero h1{font-size:clamp(48px,12vw,66px)}.hero .eyebrow{margin-bottom:15px}.portrait{justify-self:start;max-width:240px;margin:0 0 0 7px}.portrait figcaption span:first-child{display:inline}.portrait figcaption{font-size:11px}.section-layout{grid-template-columns:1fr;gap:36px;padding:25px 0 32px}.navigation{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.navigation a{font-family:Arial,Helvetica,sans-serif;font-size:16px;padding:10px 0;justify-content:center}.navigation a:first-child{padding-top:10px}.navigation a[aria-current]::after{left:50%;translate:-50% 0}.panel{min-height:210px}.placeholder-copy{max-width:none}footer{font-size:13px}.edition{font-size:13px}}
@@ -527,3 +521,24 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
   html{scroll-behavior:auto}
   .social-links svg,.constellations a svg,.peak-link svg,.tiny-tent{transition:none}
 }
+
+.wordmark{position:relative}
+.autograph{position:absolute;left:-4px;top:50%;translate:0 -50%;width:clamp(92px,16vw,156px);pointer-events:none;fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;visibility:hidden}
+.wordmark.signing,.wordmark.signing span{color:transparent}
+.signing .autograph{visibility:visible}
+@media(max-width:700px){.signing .autograph{top:50%;width:85px}}
+.shake-pine{display:none;position:absolute;translate:-50% -50%;width:48px;height:54px;z-index:3;cursor:pointer;border:0;background:transparent;transform:translateX(var(--forest-offset,0px))}
+[data-theme=snow]:not(.opening) .shake-pine{display:block}
+.shake-pine i{position:absolute;left:50%;top:60%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 3px #badcff;pointer-events:none}
+
+/* Snow uses the night ridges with a color filter. Neither theme uses the old day ridges. */
+.scene-ridges [data-lighting="light"],.scene-orb [data-lighting="light"]{display:none}
+@media(max-width:520px){
+  .footer-landscape::before{background-image:url("assets/mountain-mobile.webp")}
+}
+
+/* Skip inactive layers until the first switch, then retain both for crossfades. */
+[data-initial-scene="snow"] .scene-backdrop [data-lighting="dark"],
+[data-initial-scene="snow"] .scene-backdrop [data-lighting="dark"]::after,
+[data-initial-scene="snow"] .scene-orb [data-lighting="dark"],
+[data-initial-scene="dark"] .scene-backdrop [data-lighting="light"]{background-image:none}

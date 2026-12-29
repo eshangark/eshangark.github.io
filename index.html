@@ -47,8 +47,18 @@
   }
   </script>
   <meta name="theme-color" content="#151d25">
-  <script defer src="/tab-away.js"></script>
-<script defer src="/offline-register.js"></script>
+  <script>
+    // Let the initial page paint before loading background utilities.
+    function loadUtilities() {
+      for (const src of ['/tab-away.js', '/offline-register.js']) {
+        const script = document.createElement('script');
+        script.src = src;
+        document.head.append(script);
+      }
+    }
+    if (document.hidden) loadUtilities();
+    else requestAnimationFrame(() => setTimeout(loadUtilities, 0));
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -59,6 +69,9 @@
         : value === 'dark' ? 'dark' : 'system';
       const theme = preference === 'system' ? (deviceDark.matches ? 'dark' : 'snow') : preference;
       document.documentElement.dataset.themePreference = preference;
+      if (theme !== document.documentElement.dataset.theme) {
+        document.documentElement.removeAttribute('data-initial-scene');
+      }
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'snow' ? '#edf5fa' : '#151d25';
       return theme;
@@ -66,9 +79,10 @@
     let savedScene;
     try { savedScene = localStorage.getItem('portfolio-theme'); } catch {}
     const night = applyScene(savedScene) === 'dark';
+    document.documentElement.dataset.initialScene = document.documentElement.dataset.theme;
     for (const href of night
-      ? ['assets/night-pencil-sky.png', 'assets/mount-charleston-night.svg']
-      : ['assets/day-pencil-sky.png', 'assets/mount-charleston-night.svg']) {
+      ? ['assets/night-pencil-sky.webp', 'assets/mount-charleston-night.svg']
+      : ['assets/day-pencil-sky.webp', 'assets/mount-charleston-night.svg']) {
       const preload = document.createElement('link');
       preload.rel = 'preload';
       preload.as = 'image';
@@ -80,14 +94,23 @@
       window.openingFallback = setTimeout(() => document.documentElement.classList.remove('opening'), 4000);
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=58">
+  <style>
+    /* Keep the intro stable from the first paint. */
+    .opening .scene-backdrop{opacity:0}
+    .opening .scene-motion,.opening .scene-orb{opacity:0}
+    .opening .header,.opening .hero-copy>.eyebrow,.opening .hero-note,.opening .hero-bio,.opening .social-links a,.opening .portrait,.opening .night-landscape,.opening .section-layout,.opening footer{opacity:0;pointer-events:none}
+    .opening:not(.opening-play) #name{visibility:hidden}
+    #name{position:relative;transform-origin:center;z-index:1}
+    .opening-char{display:inline-block;white-space:pre;letter-spacing:0;text-align:left}
+    .opening-scramble{position:absolute;inset:0;background:var(--paper);pointer-events:none}
+  </style>
+  <link rel="stylesheet" href="styles.css?v=59">
   <script src="script.js?v=35" defer></script>
-  <script src="opening.js?v=12" defer></script>
+  <script src="opening.js?v=13" defer></script>
   <script src="landscape.js?v=20" defer></script>
 <script defer src="/map/visits.js?v=2" data-place=""></script>
 <script defer src="aurora.js"></script>
 <script defer src="snowcaps.js?v=4"></script>
-<link rel="stylesheet" href="field.css">
 <script defer src="field.js?v=3"></script>
   <noscript>
     <style>
@@ -145,7 +168,7 @@
           </nav>
         </div>
         <figure class="portrait">
-          <div class="portrait-frame"><img src="assets/portrait.jpg" width="1330" height="1182" alt="Eshan Garkhedkar smiling in a blue shirt"></div>
+          <div class="portrait-frame"><picture><source media="(max-width: 520px)" type="image/webp" srcset="assets/portrait-mobile.webp"><img src="assets/portrait.jpg" width="1330" height="1182" alt="Eshan Garkhedkar smiling in a blue shirt"></picture></div>
           <figcaption>Background inspired by Mount Charleston, Nevada</figcaption>
         </figure>
       </section>
