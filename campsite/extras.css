@@ -19,28 +19,68 @@
 #album{width:min(90vw,740px);padding:38px 18px 16px}
 #album figure{margin:0;font:italic 24px Georgia}
 #album img{width:100%;max-height:65dvh;object-fit:contain;margin-bottom:12px}
-#puzzle small{font:10px Arial;letter-spacing:.22em;text-transform:uppercase;color:#9a472a}
-#puzzle h2{font:italic 32px Georgia;margin:8px 0 18px}
-#puzzle p{color:#3d2823;font:16px Georgia;margin:16px auto 9px}
 #puzzle button,#album button{position:static;translate:none;padding:0;border:none;border-radius:0;background:none;color:inherit}
 :is(#album,#puzzle) button.leave{position:absolute;inset:4px 10px auto auto;font-size:25px}
-#puzzle #reset{text-decoration:underline;text-underline-offset:4px;color:#8c482c;padding:6px}
-#squares{width:min(100%,54dvh);margin:auto;display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #593529;container-type:inline-size}
-#squares button{aspect-ratio:1;background:#efcb91;font:9cqw/1 Georgia,serif;display:grid;place-items:center;color:#241921}
-#squares button.dark{background:#a06142}
-#squares button.white{color:#fff9da;text-shadow:0 1px 3px #2b1820,0 0 2px #2b1820}
-#squares button:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:inset 0 0 0 3px #ffed76;background:#c59838}
 @media(max-width:480px){.prints{left:63%}}
 .eyelids{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column}
 .eyelids div{height:51%;flex:none;background:#0b0a10;transform-origin:top}
 .eyelids div+div{transform-origin:bottom;margin-top:-2vh}
-#squares button{position:relative;inset:auto}
-#squares button::before,#squares button::after{position:absolute;font:600 2.25cqw Arial;text-shadow:none;color:#794227}
-#squares button.dark::before,#squares button.dark::after{color:#ffe3b0}
-#squares button[data-file]::after{content:attr(data-file);bottom:1px;right:2px}
-#squares button[data-rank]::before{content:attr(data-rank);top:1px;left:2px}
-#squares button:focus-visible{outline:3px solid #142f43;outline-offset:-4px;box-shadow:inset 0 0 0 6px #fff8d2}
-.room button:focus-visible,dialog .back:focus-visible{outline:2px solid #fff3c8;outline-offset:3px;box-shadow:0 0 0 6px #302028}
-@media(prefers-reduced-motion:reduce){
-  #head,#arm,#stick,.art [role=button],.moon{transition:none}
+#puzzle{
+  --edge:clamp(10px,3vw,20px);
+  width:min(95vw,560px,calc(100dvh - 140px));min-width:min(95vw,280px);
+  padding:var(--edge);background:#30231e;color:#faf9f5;
+  border-radius:16px;border:1px solid #ffffff1a;text-align:left;place-items:normal;
+  font-family:Arial,sans-serif;box-shadow:0 24px 100px #08080999;
 }
+#puzzle::backdrop{background:#111216ab;backdrop-filter:blur(5px)}
+#puzzle small{font:bold 11px Arial;letter-spacing:.14em;color:#edc691;text-transform:uppercase}
+#puzzle h2{font:700 clamp(22px,5vw,28px)/1.2 Arial;letter-spacing:-.03em;margin:5px 0 14px}
+#puzzle button.leave{inset:var(--edge) var(--edge) auto auto;border-radius:50%;background:#ffffff0c;width:36px;height:36px;color:#dededb;font:24px Arial}
+#puzzle button.leave:hover{background:#ffffff20}
+#squares{position:relative;box-shadow:0 0 0 2px #42251a,0 0 0 5px #805032,0 0 0 6px #ab7750,0 6px 10px #140a0680;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));container-type:inline-size;isolation:isolate;border-radius:6px;overflow:hidden;user-select:none;touch-action:none}
+#squares button{
+  --tile:#f0c58b;--mark:#74422a;position:relative;inset:auto;z-index:auto;
+  width:100%;aspect-ratio:1;background:var(--tile);display:grid;place-items:center;
+  touch-action:none;-webkit-tap-highlight-color:transparent;
+}
+#squares button.dark{--tile:#9c5e3a;--mark:#ffebcb}
+#squares button.last,#squares button[aria-pressed]{background:#ffdc65}
+#squares button.dark:is(.last,[aria-pressed]){background:#eab34c;--mark:#553118}
+#squares button::before,#squares button::after{position:absolute;font:700 2.2cqw Arial;color:var(--mark)}
+#squares button[data-file]::after{content:attr(data-file);bottom:1px;right:3px}
+#squares button[data-rank]::before{content:attr(data-rank);top:1px;left:3px}
+#squares button.over,#squares button:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px #283528}
+#squares .man{position:absolute;inset:4%;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 0 #0002)}
+#squares svg{display:block;width:100%;fill:#353634;stroke:#171917;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#squares .white svg{fill:#fffef8;stroke:#393932}
+#squares .cut{fill:none;stroke:#aaaa9f;stroke-width:1.6}
+#squares .white .cut{stroke:#505347}
+#squares button[aria-pressed],#squares button.last:has(.man){z-index:3}
+#squares button.drag{cursor:grabbing}
+#squares button.drag .man{filter:drop-shadow(0 6px 4px #0006)}
+#puzzle .puzzle-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+#puzzle p{display:flex;align-items:center;gap:9px;font:600 clamp(13px,3vw,16px)/1.35 Arial;margin:0;color:inherit}
+#puzzle p::before{content:'';width:14px;height:14px;flex:none;border:1px solid #aaa;border-radius:4px;background:white}
+#puzzle[data-turn=Black] p::before{background:#111}
+#puzzle.won p{color:#bfeb8f}
+#puzzle.won p::before{content:'✓';background:none;border:none;font:bold 18px/14px Arial}
+#puzzle :is(#undo,#reset){background:#574036;border-radius:8px;padding:11px 16px;font:600 14px Arial;box-shadow:0 3px #161814}
+#puzzle #reset:hover{background:#715443}
+#puzzle.won #reset{background:#a8cf70;color:#203312}
+#puzzle #reset:active{transform:translateY(2px)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #squares .man{transition:scale .15s}
+  #squares button:hover .man{scale:1.05}
+  #squares button:hover{box-shadow:inset 0 0 0 3px #fff7}
+}
+@media(prefers-reduced-motion:no-preference){
+  #squares button[aria-pressed] .man{animation:lift-piece .18s ease-out}
+  @keyframes lift-piece{50%{scale:1.12}}
+}
+@media(prefers-reduced-motion:reduce){#puzzle[open]{animation:none}}
+
+#puzzle.wrong p{color:#ffab91;margin-right:auto}
+#puzzle.wrong p::before{display:none}
+#puzzle #undo{background:#eac08b;color:#382314}
+#puzzle #undo:hover{background:#ffd7a5}
+@media(max-width:400px){#puzzle :is(#undo,#reset){padding:10px}}

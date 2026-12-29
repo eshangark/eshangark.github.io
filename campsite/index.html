@@ -66,7 +66,7 @@ button:hover{background:#392e2a;border-color:#ffcf83}
 </style>
 <link rel="stylesheet" href="camp.css?v=5">
 <script defer src="/map/visits.js?v=2" data-place="campsite"></script>
-<link rel="stylesheet" href="extras.css?v=3">
+<link rel="stylesheet" href="extras.css?v=7">
 </head>
 <body>
 <main>
@@ -345,17 +345,16 @@ button.onclick=()=>{
 <script src="souvenir.js?v=3"></script>
 <dialog id="puzzle" aria-labelledby="puzzle-title">
 <button class="leave" aria-label="Close chessboard">×</button>
-<small>Daily chess · <time></time></small>
+<small>Daily puzzle · <time></time></small>
 <h2 id="puzzle-title">Mate in one</h2>
 <div id="squares" role="group" aria-label="Chessboard. Use arrow keys to move and Enter or Space to select."></div>
-<p role="status">White to move. Choose a piece.</p>
-<button id="reset">Reset board</button>
+<div class="puzzle-bar"><p role="status"></p><button id="undo" hidden>Undo</button><button id="reset">Reset</button></div>
 </dialog>
 <dialog id="album" aria-label="Camp photos">
 <button class="leave" aria-label="Close photo">×</button>
 <figure><img alt=""><figcaption></figcaption></figure>
 </dialog>
-<script src="mates.js"></script>
-<script src="extras.js?v=3"></script>
+<script src="mates.js?v=2"></script>
+<script src="extras.js?v=6"></script>
 </body>
 </html>
