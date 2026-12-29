@@ -56,6 +56,8 @@ for path, link in links:
 home = Path('index.html').read_text()
 profile = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)[1])
 canonical = re.search(r'<link rel="canonical" href="([^"]+)"', home)[1]
+assert canonical == 'https://' + Path('CNAME').read_text().strip() + '/'
+assert f'<meta property="og:url" content="{canonical}">' in home
 assert profile['url'] == canonical and profile['mainEntity']['name'] == 'Eshan Garkhedkar'
 assert canonical in [node.text for node in ET.parse('sitemap.xml').iterfind('.//{*}loc')]
 assert canonical + 'sitemap.xml' in Path('robots.txt').read_text()

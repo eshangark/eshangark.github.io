@@ -230,9 +230,9 @@ $('#camera').onclick=()=>{
  c.restore();[W,H,S]=old;
  text('Above the Clouds',900,1100,'italic 64px Georgia',ink);
  text('HIDDEN SUMMIT    ·    11,916 FT    ·    '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase(),900,1158,'24px Georgia',wood);
- const site='https://eshangark.github.io/';
+ const site='https://eshangark.com/';
  text('Eshan Garkhedkar',1535,1100,'italic 38px Georgia','#485360');
- text('eshangark.github.io',1535,1145,'26px Georgia','#765c48');
+ text('eshangark.com',1535,1145,'26px Georgia','#765c48');
  c=ctx;
  $('#png').href=card.toDataURL();
  const pdf=URL.createObjectURL(postcardPDF(card,site));

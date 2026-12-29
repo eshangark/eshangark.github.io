@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eshangark.github.io/sitemap.xml
+Sitemap: https://eshangark.com/sitemap.xml

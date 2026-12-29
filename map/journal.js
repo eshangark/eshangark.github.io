@@ -182,9 +182,9 @@ update();
   title('Full Circle',900,1100,'italic 64px Georgia','#172332');
   title('EXPLORER’S MAP    ·    ALL EIGHT STOPS',900,1158,'24px Georgia','#945532');
   title('Eshan Garkhedkar',1535,1100,'italic 38px Georgia','#485360');
-  title('eshangark.github.io',1535,1145,'26px Georgia','#765c48');
+  title('eshangark.com',1535,1145,'26px Georgia','#765c48');
   png.href=card.toDataURL();
-  pdf.href=URL.createObjectURL(postcardPDF(card,'https://eshangark.github.io/'));
+  pdf.href=URL.createObjectURL(postcardPDF(card,'https://eshangark.com/'));
   dialog.showModal()
  };
 })();

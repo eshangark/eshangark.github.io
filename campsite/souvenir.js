@@ -51,9 +51,9 @@
   c.fillStyle='#945532';c.font='24px Georgia';
   c.fillText('HIDDEN CAMPSITE    ·    '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase(),900,1158);
   c.fillStyle='#485360';c.font='italic 38px Georgia';c.fillText('Eshan Garkhedkar',1535,1100);
-  c.fillStyle='#765c48';c.font='26px Georgia';c.fillText('eshangark.github.io',1535,1145);
+  c.fillStyle='#765c48';c.font='26px Georgia';c.fillText('eshangark.com',1535,1145);
   png.href=card.toDataURL();
-  pdf.href=URL.createObjectURL(postcardPDF(card,'https://eshangark.github.io/'));
+  pdf.href=URL.createObjectURL(postcardPDF(card,'https://eshangark.com/'));
   modal.showModal();
  keepPrint('camp',card)
  };

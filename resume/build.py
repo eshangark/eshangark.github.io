@@ -57,7 +57,7 @@ def build(private=False, phone_file=None, private_output=None):
         if len(reader.pages) != 1:
             raise RuntimeError('Resume must fit on one page; existing assets were preserved.')
         links = [annotation.get_object().get('/A', {}).get('/URI') for annotation in reader.pages[0].get('/Annots', [])]
-        if 'https://eshangark.github.io/' not in links:
+        if 'https://eshangark.com/' not in links:
             raise RuntimeError('Missing portfolio hyperlink; existing assets were preserved.')
         extracted = reader.pages[0].extract_text() + str(reader.metadata) + str(links)
         if private:
