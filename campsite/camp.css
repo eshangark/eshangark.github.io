@@ -19,12 +19,21 @@ dialog .back{left:5%;top:4%;z-index:5;font:15px Arial;text-shadow:0 1px 5px #111
 dialog .back:hover{text-decoration:underline}
 .room .computer{left:35%;top:55%;width:32%;height:33%}
 .screen{position:absolute;left:35.8%;top:56.3%;width:28.4%;aspect-ratio:16/10;background:#172438;overflow:hidden;pointer-events:none}
-iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
+.screen iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
 .computer:hover+.screen{filter:brightness(1.18);box-shadow:0 0 25px #ffe6af66}
 .room .deck{display:none}
 .zoom{--display-width:min(76vw,108dvh,calc(80vw - 24px));--display-height:calc(var(--display-width) * .625)}
 .zoom .deck{display:block;position:fixed;left:50%;translate:-50% 0;top:calc(46% + var(--display-height) / 2 + 10px);width:calc((var(--display-width) + 24px) * 374 / 304);z-index:4;pointer-events:none}
-.zoom .screen{position:fixed;left:50%;top:46%;translate:-50% -50%;width:var(--display-width);height:var(--display-height);pointer-events:auto;border-radius:5px;box-shadow:0 0 0 10px #17181f,0 0 0 12px #776158,0 0 0 150vmax #100c13df;z-index:4}
+/* Bound the dimmer to the viewport instead of rasterizing a 150vmax shadow. */
+.zoom::before{content:"";position:fixed;inset:0;background:#100c13df;z-index:3;pointer-events:none}
+@media(pointer:coarse){
+  /* Keep the desktop layout and 16:10 shape with a smaller backing surface. */
+  .screen iframe{width:960px;height:600px}
+  .computer:hover+.screen{filter:none;box-shadow:none}
+  body:has(#tent-room[open]) main{visibility:hidden}
+  dialog.zoom{animation:none}
+}
+.zoom .screen{position:fixed;left:50%;top:46%;translate:-50% -50%;width:var(--display-width);height:var(--display-height);pointer-events:auto;border-radius:5px;box-shadow:0 0 0 10px #17181f,0 0 0 12px #776158;z-index:4}
 @media(max-aspect-ratio:1/1){.room{width:min(142vw,125dvh);left:0}dialog[open]{display:flex;justify-content:center;align-items:center}.room{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){#cup,dialog[open]{animation:none}}
 #mallow{transition:fill 1s} body:has(dialog[open]){overflow:hidden}

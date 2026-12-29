@@ -56,6 +56,36 @@ const baseURL = 'http://127.0.0.1:4173';
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('#squares button')).indexOf(document.activeElement)%8),1);
     await page.close();
+    // A scaled iframe must not force its WebKit container to desktop width.
+    page = await browser.newPage({baseURL, viewport:{width:390,height:844},
+      hasTouch:true, reducedMotion:'reduce'});
+    await page.goto('/campsite/');
+    await page.locator('#tent').tap();
+    const laptop = page.frameLocator('.screen iframe');
+    await laptop.locator('#name').waitFor();
+    async function checkScreen() {
+      await page.waitForFunction(() => {
+        const screen = document.querySelector('.screen').getBoundingClientRect();
+        const frame = document.querySelector('.screen iframe').getBoundingClientRect();
+        return screen.width > 0 && screen.left >= 0 && screen.right <= innerWidth &&
+          Math.abs(screen.height - screen.width * .625) < 1 &&
+          Math.abs(frame.width - screen.width) < 1 && Math.abs(frame.height - screen.height) < 1;
+      }, null, {timeout:5000});
+    }
+    await checkScreen();
+    await page.locator('.computer').tap();
+    await checkScreen();
+    const originalName = await laptop.locator('#name').elementHandle();
+    for (const [width,height] of [[390,710],[844,390],[390,844]]) {
+      await page.setViewportSize({width,height});
+      await checkScreen();
+    }
+    await page.locator('.zoom .back').tap();
+    await checkScreen();
+    await page.locator('.computer').tap();
+    await checkScreen();
+    assert(await originalName.evaluate(node => node.isConnected));
+    await page.close();
     page = await openPage('/map/#journal');
     await page.locator('#journal').waitFor({state:'visible'});
     await page.close();

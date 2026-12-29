@@ -63,6 +63,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <script>
+    // Only the small, touch-operated campsite screen needs lighter rendering.
+    if (window !== window.top && new URLSearchParams(location.search).has('laptop') &&
+        matchMedia('(pointer: coarse)').matches) {
+      document.documentElement.dataset.touchLaptop = '';
+    }
     const deviceDark = matchMedia('(prefers-color-scheme: dark)');
     function applyScene(value) {
       const preference = ['light', 'golden', 'snow'].includes(value) ? 'snow'
@@ -104,13 +109,13 @@
     .opening-char{display:inline-block;white-space:pre;letter-spacing:0;text-align:left}
     .opening-scramble{position:absolute;inset:0;background:var(--paper);pointer-events:none}
   </style>
-  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="styles.css?v=60">
   <script src="script.js?v=35" defer></script>
   <script src="opening.js?v=13" defer></script>
-  <script src="landscape.js?v=20" defer></script>
+  <script src="landscape.js?v=21" defer></script>
 <script defer src="/map/visits.js?v=2" data-place=""></script>
 <script defer src="aurora.js"></script>
-<script defer src="snowcaps.js?v=4"></script>
+<script defer src="snowcaps.js?v=5"></script>
 <script defer src="field.js?v=3"></script>
   <noscript>
     <style>

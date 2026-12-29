@@ -542,3 +542,8 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;paddi
 [data-initial-scene="snow"] .scene-backdrop [data-lighting="dark"]::after,
 [data-initial-scene="snow"] .scene-orb [data-lighting="dark"],
 [data-initial-scene="dark"] .scene-backdrop [data-lighting="light"]{background-image:none}
+
+/* Avoid dozens of animated layers inside a scaled phone iframe. */
+[data-touch-laptop] .constellations circle,
+[data-touch-laptop] .hero-scene::before,
+[data-touch-laptop] .hero-scene::after{animation:none}

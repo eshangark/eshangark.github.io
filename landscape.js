@@ -8,6 +8,7 @@
   if (!context || !motion) return;
 
   const root = document.documentElement;
+  const touchLaptop = root.hasAttribute('data-touch-laptop');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const homes = [[.08, .48], [.18, .62], [.27, .38], [.36, .57], [.45, .46], [.54, .65], [.63, .37], [.72, .58], [.82, .43], [.92, .64]];
   function sprite(className, parent = motion) {
@@ -275,7 +276,7 @@
     frame = 0;
     lastFrame = performance.now();
     moveSprites(lastFrame);
-    if (!reducedMotion.matches && !document.hidden && visible) frame = requestAnimationFrame(animate);
+    if (!touchLaptop && !reducedMotion.matches && !document.hidden && visible) frame = requestAnimationFrame(animate);
   }
 
   function resize() {
@@ -306,7 +307,7 @@
     scene.style.setProperty('--orb-x', `${x + origin - bounds.left}px`);
     scene.style.setProperty('--orb-y', `${y}px`);
     protectedAreas = [...scene.querySelectorAll('.hero-copy, .portrait')].map(relative);
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const ratio = Math.min(devicePixelRatio || 1, touchLaptop ? 1 : 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(mountainHeight * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, -mountainTop * ratio);

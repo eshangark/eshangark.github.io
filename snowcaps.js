@@ -1,6 +1,7 @@
 // Trace the upper edges of the actual letters, so snow follows the current font.
 (() => {
   const root=document.documentElement, name=document.querySelector('#name');
+  if(root.hasAttribute('data-touch-laptop'))return;
   const photo=document.querySelector('.portrait');
   function layer(parent){
     const canvas=document.createElement('canvas');

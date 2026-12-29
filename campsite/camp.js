@@ -12,15 +12,17 @@ for(const control of document.querySelectorAll('[role=button]')){
 }
 function syncFireMotion(){
   const illustration=$('.room > svg');
-  if(reduced.matches)illustration.pauseAnimations?.();
+  if(reduced.matches || room.classList.contains("zoom"))illustration.pauseAnimations?.();
   else illustration.unpauseAnimations?.();
 }
 reduced.addEventListener('change',syncFireMotion);
 function fitLaptop(){
   const screen = $('.screen');
-  // The embedded site always uses the same 1280 × 800 laptop viewport.
-  const scale = parseFloat(getComputedStyle(screen).width) / 1280;
-  if (scale) frame.style.transform = 'scale('+scale+')';
+  const width = frame.offsetWidth;
+  if (!width) return;
+  const scale = parseFloat(getComputedStyle(screen).width) / width;
+  const transform = 'scale('+scale+')';
+  if (scale && frame.style.transform !== transform) frame.style.transform = transform;
 }
 new ResizeObserver(fitLaptop).observe($('.screen'));
 $('#tent').onclick = () => {
@@ -32,6 +34,7 @@ $('#tent').onclick = () => {
 };
 function zoom(open){
   room.classList.toggle('zoom',open);
+  syncFireMotion();
   back.textContent=open?'← Back to the tent':'← Back outside';
   frame.tabIndex=open?0:-1;
   laptop.hidden=open;
